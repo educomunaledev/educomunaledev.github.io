@@ -35,7 +35,7 @@
   addEventListener("popstate", () => { if (!location.hash) mostrar(); });
 
   // trocar de idioma mantém a mesma pasta aberta
-  const idioma = document.querySelector(".idioma");
+  const idioma = document.querySelector(".idioma a");
   idioma.addEventListener("click", () => { idioma.hash = location.hash; });
 
   // adesivos: enfeites que dá para arrastar pela gaveta
