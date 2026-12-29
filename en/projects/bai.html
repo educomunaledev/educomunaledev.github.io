@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BAI, a project by Eduardo Comunale</title>
+  <meta name="description" content="An internal program that checks lists of doctors against reference databases and shows the reason for each error.">
+  <meta name="author" content="Eduardo Comunale">
+  <meta name="theme-color" content="#ffc4d9">
+  <meta property="og:title" content="BAI, a project by Eduardo Comunale">
+  <meta property="og:description" content="An internal program that checks lists of doctors against reference databases and shows the reason for each error.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:url" content="https://educomunaledev.github.io/en/projects/bai.html">
+  <meta property="og:image" content="https://educomunaledev.github.io/assets/img/capa-en.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Eduardo Comunale home page, with five colored folders">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://educomunaledev.github.io/en/projects/bai.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://educomunaledev.github.io/projetos/bai.html">
+  <link rel="alternate" hreflang="en" href="https://educomunaledev.github.io/en/projects/bai.html">
+  <link rel="alternate" hreflang="x-default" href="https://educomunaledev.github.io/projetos/bai.html">
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../assets/fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Skip to content</a>
+  <header class="cabeca">
+    <p class="nome"><a href="../index.html">Eduardo Comunale</a></p>
+    <p>Data analyst. I build websites, custom software and data solutions.</p>
+    <div class="idioma" role="group" aria-label="Language"><a href="../../projetos/bai.html" lang="pt-BR" hreflang="pt-BR" aria-label="PT, versão em português">PT</a><span aria-current="true">EN</span></div>
+  </header>
+  <nav class="gaveta aberta" aria-label="Folders">
+    <a class="pasta p1 cor-bai" href="../index.html#projetos" aria-current="true"><span class="aba">Projects</span></a>
+    <a class="pasta p2" href="../index.html#sobre"><span class="aba">About me</span></a>
+    <a class="pasta p3" href="../index.html#ferramentas"><span class="aba">Tools</span></a>
+    <a class="pasta p4" href="../index.html#servicos"><span class="aba">Services</span></a>
+    <a class="pasta p5" href="../index.html#contato"><span class="aba">Contact</span></a>
+  </nav>
+  <main id="conteudo">
+    <div class="pasta-aberta cor-bai">
+    <section class="capa">
+      <div class="faixa">
+        <h1>BAI</h1>
+        <p>An internal program that checks lists of doctors against reference databases and shows the reason for each error.</p>
+        <span class="selo">Internal tool, built during my work at IQVIA</span>
+
+      </div>
+    </section>
+    <div class="faixa perguntas">
+      <section>
+        <h2>Where was I?</h2>
+        <div>
+          <p>In March 2026 I joined IQVIA as a Business Intelligence (BI) and Sales Force Effectiveness (SFE) analyst. This is the area that uses data to guide the work of sales teams.</p>
+          <p>Part of that work depends on spreadsheets with lists of doctors: medical license number (CRM), state, name and specialty.</p>
+        </div>
+      </section>
+      <section>
+        <h2>What was needed?</h2>
+        <div>
+          <p>The lists had errors: license numbers written in many ways, names that did not match the license, wrong specialties. A single wrong digit can point to another doctor.</p>
+          <p>There was no practical way to:</p>
+          <ul>
+            <li><strong>Check whole lists,</strong> not one doctor at a time.</li>
+            <li><strong>Explain each error,</strong> to know what to fix.</li>
+            <li><strong>Follow the corrections,</strong> to see what was fixed and what is still wrong.</li>
+            <li><strong>Do all this without coding,</strong> on a simple screen.</li>
+          </ul>
+        </div>
+      </section>
+      <section class="larga">
+        <h2>What did I build?</h2>
+        <div>
+          <p>I built BAI (Business Analytics &amp; Insights), a Windows program: you drop in the spreadsheet, check the columns it recognized and get the result.</p>
+          <ol class="fluxo">
+            <li><strong>List</strong><span>The spreadsheet goes in as it came, with no cleanup first</span></li>
+            <li><strong>Standard</strong><span>All license numbers are written in the same format</span></li>
+            <li><strong>Check</strong><span>Each doctor is looked up in the databases, one after another</span></li>
+            <li><strong>Result</strong><span>One file with the correct rows and one with the errors and reasons</span></li>
+          </ol>
+        </div>
+      </section>
+      <section class="larga">
+        <h2>What does it look like?</h2>
+        <div>
+          <div class="galeria">
+            <figure class="tela grande"><img src="../../assets/img/bai-validar.webp" srcset="../../assets/img/bai-validar-800.webp 800w, ../../assets/img/bai-validar.webp 1600w" sizes="(max-width: 56rem) 92vw, 70rem" width="1600" height="941" alt="Validation result in BAI, with the percentage of correct rows and the list of errors" loading="lazy"><figcaption>Validation: how many are correct and, for each error, what the list says and what the database says.</figcaption></figure>
+            <figure class="tela"><img src="../../assets/img/bai-enriquecer.webp" srcset="../../assets/img/bai-enriquecer-800.webp 800w, ../../assets/img/bai-enriquecer.webp 1600w" sizes="(max-width: 56rem) 92vw, 45vw" width="1600" height="941" alt="A list completed with address, phone and email" loading="lazy"><figcaption>Enrich: completes the list with address, phone and email.</figcaption></figure>
+            <figure class="tela"><img src="../../assets/img/bai-buscar.webp" srcset="../../assets/img/bai-buscar-800.webp 800w, ../../assets/img/bai-buscar.webp 1600w" sizes="(max-width: 56rem) 92vw, 45vw" width="1600" height="941" alt="Search for a license, with what each database has about it" loading="lazy"><figcaption>Search: one license and what each database has about it, side by side.</figcaption></figure>
+            <figure class="tela grande"><img src="../../assets/img/bai-inicio.webp" srcset="../../assets/img/bai-inicio-800.webp 800w, ../../assets/img/bai-inicio.webp 1600w" sizes="(max-width: 56rem) 92vw, 70rem" width="1600" height="941" alt="BAI home screen with the tasks and the latest runs" loading="lazy"><figcaption>Home: you choose what you want to do and the program asks the questions.</figcaption></figure>
+          </div>
+          <p class="legenda">People, licenses, contacts and results are made up. The database names were replaced. The program is in Portuguese.</p>
+          <div class="tambem">
+            <h3>And also</h3>
+          <ul>
+            <li><strong>Other professions.</strong> Recognizes licenses from nursing, pharmacy, nutrition and other councils.</li>
+            <li><strong>Companies.</strong> Checks the tax ID (CNPJ), legal name and address of businesses.</li>
+            <li><strong>License by name.</strong> For lists that arrive with names only.</li>
+            <li><strong>History.</strong> Compares the new list with the previous one.</li>
+            <li><strong>Help.</strong> A manual inside the program and a code for each error.</li>
+            <li><strong>Updates.</strong> New versions reach users automatically.</li>
+          </ul>
+          </div>
+        </div>
+      </section>
+      <section>
+        <h2>What care did I take?</h2>
+        <div>
+          <ul>
+            <li><strong>Personal data.</strong> All development was done with made-up data.</li>
+            <li><strong>Nothing is changed.</strong> The original spreadsheet and the databases are only read. The result goes to a new file.</li>
+            <li><strong>Everything stays in place.</strong> The program runs on the user's computer, with the permissions they already have.</li>
+          </ul>
+        </div>
+      </section>
+      <section>
+        <h2>What was my role?</h2>
+        <div>
+          <p>I gathered the needs, defined the checking rules, designed the screens and built the program, the tests and the manual. I also added requests from the team and my managers, such as checking more than the license number.</p>
+        </div>
+      </section>
+      <section>
+        <h2>What was it made with?</h2>
+        <div>
+          <ul>
+            <li>Python and FastAPI</li>
+            <li>Pandas to read and clean the spreadsheets</li>
+            <li>SQL Server and Excel as reference databases</li>
+            <li>SQLite for the working copies</li>
+            <li>Plain HTML, CSS and JavaScript for the screens</li>
+            <li>pytest, with more than 500 automated tests</li>
+          </ul>
+        </div>
+      </section>
+      <section>
+        <h2>Why is there no link?</h2>
+        <div>
+          <p>BAI is an internal tool, so the program, the code and the databases are not public. This page shows the idea and the screens, with made-up data.</p>
+        </div>
+      </section>
+    </div>
+    </div>
+
+    <a class="proximo cor-atlas" href="atlas.html"><span>Next project</span><strong>Atlas</strong></a>
+    <section class="secao contato" id="contato" aria-labelledby="t-contato">
+      <div class="faixa">
+        <h2 id="t-contato">Let's talk</h2>
+        <p>A short message is enough: what you want to solve, who it is for and whether there is a deadline.</p>
+        <div class="acoes">
+          <a class="botao" href="https://www.linkedin.com/in/eduardo-comunale-3454b9199/">Message me on LinkedIn</a>
+          <a class="botao botao-claro" href="https://www.workana.com/freelancer/3c12505cf82c3c7f54719d3dfa0794f3">See my Workana profile</a>
+          <a class="botao botao-claro" href="https://github.com/educomunaledev">See my GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="rodape">
+    <div class="faixa">
+      <span>Designed and built by Eduardo Comunale, 2026</span>
+      <a href="../../assets/fonts/ONEST-OFL.txt">Onest font license</a>
+    </div>
+  </footer>
+</body>
+</html>

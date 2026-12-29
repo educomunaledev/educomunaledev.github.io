@@ -61,6 +61,9 @@ main > section { padding: 0 clamp(.6rem, 2vw, 2rem) clamp(.6rem, 2vw, 2rem); bac
 .arte { display: grid; place-items: center; aspect-ratio: 1600 / 941; background: var(--pc); color: #fff; font-size: clamp(3rem, 8.5vw, 8rem); }
 .arte svg { width: 34%; }
 .projeto h3 { margin-top: 1.4rem; font-size: clamp(2.2rem, 5vw, 4.2rem); font-weight: 900; letter-spacing: -.055em; line-height: 1; }
+.projeto.largo { grid-column: span 12; display: grid; grid-template-columns: 4fr 7fr; align-items: center; gap: clamp(1.5rem, 4vw, 4rem); }
+.projeto.largo .quadro { order: 1; }
+.projeto.largo h3 { margin-top: 0; font-size: clamp(3rem, 8vw, 7rem); }
 .projeto:first-child h3 { margin-top: 0; font-size: clamp(3rem, 8vw, 7rem); }
 .demos { margin-top: 3.5rem; }
 .demos .projeto:first-child { grid-column: span 6; display: block; }
@@ -129,8 +132,8 @@ main > section { padding: 0 clamp(.6rem, 2vw, 2rem) clamp(.6rem, 2vw, 2rem); bac
   .adesivo:nth-of-type(3) { --ax: 80% !important; }
   .p2 .papel, .p4 .papel { --px: 5% !important; }
   .p5 .papel { --px: 60% !important; }
-  .projeto, .projeto:first-child, .demos .projeto:first-child { grid-column: span 12; display: block; }
-  .projeto:first-child h3 { margin-top: 1.4rem; }
+  .projeto, .projeto:first-child, .projeto.largo, .demos .projeto:first-child { grid-column: span 12; display: block; }
+  .projeto:first-child h3, .projeto.largo h3 { margin-top: 1.4rem; }
 }
 @media (max-width: 22rem) { .papel.nota { padding-inline: .45rem !important; font-size: .7rem; } }
 @media (max-height: 30rem) { .papel.nota { display: none; } }

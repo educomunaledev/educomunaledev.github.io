@@ -68,7 +68,11 @@
             <div class="quadro"><img src="assets/img/track-quadro.webp" srcset="assets/img/track-quadro-800.webp 800w, assets/img/track-quadro.webp 1600w" sizes="(max-width: 56rem) 90vw, 55vw" width="1600" height="941" alt="Quadro de tarefas do Track" loading="lazy"></div>
             <div><h3><a href="projetos/track.html">Track</a></h3><p>Organizador de tarefas para Windows. Monta a lista do dia, avisa dos prazos e transforma cada entrega em pontos.</p><p class="estado">No ar, gratuito</p></div>
           </article>
-          <article class="projeto" style="--pc:#1f3270;--g:1.5deg">
+          <article class="projeto largo" style="--pc:#0069a8;--g:1.3deg">
+            <div class="quadro"><img src="assets/img/bai-validar.webp" srcset="assets/img/bai-validar-800.webp 800w, assets/img/bai-validar.webp 1600w" sizes="(max-width: 56rem) 90vw, 55vw" width="1600" height="941" alt="Resultado de uma validação na BAI, com dados inventados" loading="lazy"></div>
+            <div><h3><a href="projetos/bai.html">BAI</a></h3><p>Confere listas de médicos com as bases de referência e explica cada erro.</p><p class="estado">Ferramenta interna, desenvolvida na IQVIA</p></div>
+          </article>
+          <article class="projeto" style="--pc:#1f3270;--g:-1.5deg">
             <div class="quadro"><img src="assets/img/atlas-inicio.webp" srcset="assets/img/atlas-inicio-800.webp 800w, assets/img/atlas-inicio.webp 1600w" sizes="(max-width: 56rem) 90vw, 45vw" width="1600" height="941" alt="Tela inicial do Atlas com dados inventados" loading="lazy"></div>
             <div><h3><a href="projetos/atlas.html">Atlas</a></h3><p>Assistente pessoal que responde a partir das suas anotações e roda no seu computador.</p><p class="estado">Em desenvolvimento</p></div>
           </article>
@@ -111,7 +115,7 @@
         </div>
         <h3 class="sub">Por onde passei</h3>
         <ol class="trajeto">
-          <li><p class="quando">Desde março de 2026</p><div><h4>Analista júnior de Business Intelligence e SFE na IQVIA</h4><p>Tratamento de bases, dashboards, automação e relatórios para acompanhar o desempenho comercial.</p></div></li>
+          <li><p class="quando">Desde março de 2026</p><div><h4>Analista júnior de Business Intelligence e SFE na IQVIA</h4><p>Tratamento de bases, dashboards, automação e relatórios para acompanhar o desempenho comercial. <a href="projetos/bai.html">Conhecer a BAI</a></p></div></li>
           <li><p class="quando">Dezembro de 2024 a março de 2026</p><div><h4>Estágio em inteligência comercial e projetos na Viatris</h4><p>Estudos de mercado e análises do Brasil para projetos internacionais, com equipes de outros países.</p></div></li>
           <li><p class="quando">Julho de 2024 a dezembro de 2025</p><div><h4>Pesquisa e trabalho de conclusão de curso (TCC) na USP</h4><p>Criei uma plataforma web que transforma dados de sensores de movimento em relatórios sobre a atividade física de gestantes. O trabalho foi aprovado com nota máxima. <a href="projetos/paam.html">Conhecer o PAAM</a></p></div></li>
           <li><p class="quando">Agosto de 2024 a setembro de 2025</p><div><h4>Diretor financeiro na InfoBio Jr.</h4><p>Empresa júnior de Informática Biomédica da USP. Reorganizei os controles financeiros em planilhas e dei aulas de Excel, das fórmulas básicas aos dashboards.</p></div></li>
@@ -125,6 +129,7 @@
         <div class="filtro" id="filtro" role="group" aria-label="Projeto">
           <button type="button" data-p="" aria-pressed="true">Todas</button>
           <button type="button" data-p="track" aria-pressed="false">Track</button>
+          <button type="button" data-p="bai" aria-pressed="false">BAI</button>
           <button type="button" data-p="paam" aria-pressed="false">PAAM</button>
           <button type="button" data-p="bigode" aria-pressed="false">Bigode</button>
           <button type="button" data-p="atlas" aria-pressed="false">Atlas</button>
@@ -132,15 +137,15 @@
         </div>
         <div class="grupos" id="grupos">
           <h3>Dados</h3>
-          <ul><li data-em="track paam bigode atlas">Python</li><li data-em="track bigode atlas">SQL</li><li>Power BI</li><li>Excel</li><li data-em="paam">Pandas</li></ul>
+          <ul><li data-em="track paam bigode atlas bai">Python</li><li data-em="track bigode atlas bai">SQL</li><li>Power BI</li><li data-em="bai">Excel</li><li data-em="paam bai">Pandas</li></ul>
           <h3>Sistemas</h3>
-          <ul><li data-em="track paam bigode">FastAPI</li><li data-em="track bigode atlas">SQLite</li><li data-em="track bigode">pytest</li><li data-em="paam">Docker</li></ul>
+          <ul><li data-em="track paam bigode bai">FastAPI</li><li data-em="track bigode atlas bai">SQLite</li><li data-em="track bigode bai">pytest</li><li data-em="paam">Docker</li></ul>
           <h3>Sites e telas</h3>
-          <ul><li data-em="track paam bigode">HTML</li><li data-em="track paam bigode">CSS</li><li data-em="track paam bigode">JavaScript</li></ul>
+          <ul><li data-em="track paam bigode bai">HTML</li><li data-em="track paam bigode bai">CSS</li><li data-em="track paam bigode bai">JavaScript</li></ul>
           <h3>Desenvolvimento</h3>
           <ul><li>Claude Code</li><li data-em="track">Git e GitHub</li></ul>
           <h3>Também já usei</h3>
-          <ul class="menores"><li>SQL Server</li><li data-em="paam">Matplotlib</li><li data-em="paam">GitLab</li><li data-em="track">PyInstaller</li><li data-em="bigode">SQLCipher</li><li data-em="bigode">Pyodide</li><li data-em="atlas">Ollama</li><li data-em="atlas">faster-whisper</li><li data-em="rebobina">C++</li><li data-em="rebobina">Direct3D 11</li><li data-em="rebobina">Media Foundation</li></ul>
+          <ul class="menores"><li data-em="bai">SQL Server</li><li data-em="paam">Matplotlib</li><li data-em="paam">GitLab</li><li data-em="track bai">PyInstaller</li><li data-em="bigode">SQLCipher</li><li data-em="bigode">Pyodide</li><li data-em="atlas">Ollama</li><li data-em="atlas">faster-whisper</li><li data-em="rebobina">C++</li><li data-em="rebobina">Direct3D 11</li><li data-em="rebobina">Media Foundation</li></ul>
         </div>
         <p class="oculto" id="aviso" aria-live="polite"></p>
       </div>

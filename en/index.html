@@ -68,7 +68,11 @@
             <div class="quadro"><img src="../assets/img/track-quadro.webp" srcset="../assets/img/track-quadro-800.webp 800w, ../assets/img/track-quadro.webp 1600w" sizes="(max-width: 56rem) 90vw, 55vw" width="1600" height="941" alt="Track task board" loading="lazy"></div>
             <div><h3><a href="projects/track.html">Track</a></h3><p>A task organizer for Windows. It builds your daily list, warns you about deadlines and turns finished work into points.</p><p class="estado">Live and free</p></div>
           </article>
-          <article class="projeto" style="--pc:#1f3270;--g:1.5deg">
+          <article class="projeto largo" style="--pc:#0069a8;--g:1.3deg">
+            <div class="quadro"><img src="../assets/img/bai-validar.webp" srcset="../assets/img/bai-validar-800.webp 800w, ../assets/img/bai-validar.webp 1600w" sizes="(max-width: 56rem) 90vw, 55vw" width="1600" height="941" alt="Validation result in BAI, with made-up data" loading="lazy"></div>
+            <div><h3><a href="projects/bai.html">BAI</a></h3><p>Checks lists of doctors against reference databases and explains each error.</p><p class="estado">Internal tool, built at IQVIA</p></div>
+          </article>
+          <article class="projeto" style="--pc:#1f3270;--g:-1.5deg">
             <div class="quadro"><img src="../assets/img/atlas-inicio.webp" srcset="../assets/img/atlas-inicio-800.webp 800w, ../assets/img/atlas-inicio.webp 1600w" sizes="(max-width: 56rem) 90vw, 45vw" width="1600" height="941" alt="Atlas home screen with made-up data" loading="lazy"></div>
             <div><h3><a href="projects/atlas.html">Atlas</a></h3><p>A personal assistant that answers from your own notes and runs on your computer.</p><p class="estado">In development</p></div>
           </article>
@@ -111,7 +115,7 @@
         </div>
         <h3 class="sub">Where I have worked</h3>
         <ol class="trajeto">
-          <li><p class="quando">Since March 2026</p><div><h4>Junior Business Intelligence and SFE Analyst at IQVIA</h4><p>Data preparation, dashboards, automation and reports to track sales performance.</p></div></li>
+          <li><p class="quando">Since March 2026</p><div><h4>Junior Business Intelligence and SFE Analyst at IQVIA</h4><p>Data preparation, dashboards, automation and reports to track sales performance. <a href="projects/bai.html">See BAI</a></p></div></li>
           <li><p class="quando">December 2024 to March 2026</p><div><h4>Business Intelligence and Projects Intern at Viatris</h4><p>Market research and analysis of Brazil for international projects, with teams from other countries.</p></div></li>
           <li><p class="quando">July 2024 to December 2025</p><div><h4>Research and final degree project at USP</h4><p>I built a web platform that turns motion sensor data into reports on physical activity during pregnancy. The project was approved with top marks. <a href="projects/paam.html">See PAAM</a></p></div></li>
           <li><p class="quando">August 2024 to September 2025</p><div><h4>Finance Director at InfoBio Jr.</h4><p>A student-run company in Biomedical Informatics at USP. I reorganized the financial spreadsheets and taught Excel, from basic formulas to dashboards.</p></div></li>
@@ -125,6 +129,7 @@
         <div class="filtro" id="filtro" role="group" aria-label="Project">
           <button type="button" data-p="" aria-pressed="true">All</button>
           <button type="button" data-p="track" aria-pressed="false">Track</button>
+          <button type="button" data-p="bai" aria-pressed="false">BAI</button>
           <button type="button" data-p="paam" aria-pressed="false">PAAM</button>
           <button type="button" data-p="bigode" aria-pressed="false">Bigode</button>
           <button type="button" data-p="atlas" aria-pressed="false">Atlas</button>
@@ -132,15 +137,15 @@
         </div>
         <div class="grupos" id="grupos">
           <h3>Data</h3>
-          <ul><li data-em="track paam bigode atlas">Python</li><li data-em="track bigode atlas">SQL</li><li>Power BI</li><li>Excel</li><li data-em="paam">Pandas</li></ul>
+          <ul><li data-em="track paam bigode atlas bai">Python</li><li data-em="track bigode atlas bai">SQL</li><li>Power BI</li><li data-em="bai">Excel</li><li data-em="paam bai">Pandas</li></ul>
           <h3>Software</h3>
-          <ul><li data-em="track paam bigode">FastAPI</li><li data-em="track bigode atlas">SQLite</li><li data-em="track bigode">pytest</li><li data-em="paam">Docker</li></ul>
+          <ul><li data-em="track paam bigode bai">FastAPI</li><li data-em="track bigode atlas bai">SQLite</li><li data-em="track bigode bai">pytest</li><li data-em="paam">Docker</li></ul>
           <h3>Web</h3>
-          <ul><li data-em="track paam bigode">HTML</li><li data-em="track paam bigode">CSS</li><li data-em="track paam bigode">JavaScript</li></ul>
+          <ul><li data-em="track paam bigode bai">HTML</li><li data-em="track paam bigode bai">CSS</li><li data-em="track paam bigode bai">JavaScript</li></ul>
           <h3>Development</h3>
           <ul><li>Claude Code</li><li data-em="track">Git and GitHub</li></ul>
           <h3>Also used</h3>
-          <ul class="menores"><li>SQL Server</li><li data-em="paam">Matplotlib</li><li data-em="paam">GitLab</li><li data-em="track">PyInstaller</li><li data-em="bigode">SQLCipher</li><li data-em="bigode">Pyodide</li><li data-em="atlas">Ollama</li><li data-em="atlas">faster-whisper</li><li data-em="rebobina">C++</li><li data-em="rebobina">Direct3D 11</li><li data-em="rebobina">Media Foundation</li></ul>
+          <ul class="menores"><li data-em="bai">SQL Server</li><li data-em="paam">Matplotlib</li><li data-em="paam">GitLab</li><li data-em="track bai">PyInstaller</li><li data-em="bigode">SQLCipher</li><li data-em="bigode">Pyodide</li><li data-em="atlas">Ollama</li><li data-em="atlas">faster-whisper</li><li data-em="rebobina">C++</li><li data-em="rebobina">Direct3D 11</li><li data-em="rebobina">Media Foundation</li></ul>
         </div>
         <p class="oculto" id="aviso" aria-live="polite"></p>
       </div>

@@ -20,6 +20,7 @@
   --paam: #0b6480;
   --atlas: #1f3270;
   --rebobina: #c8322b;
+  --bai: #0069a8;
   --largura: 70rem;
   --lado: clamp(1.25rem, 4vw, 4rem);
   --margem: clamp(1.25rem, 5vw, 3rem);
@@ -98,6 +99,7 @@ p { margin: 0; max-width: 65ch; text-wrap: pretty; }
 
 .cor-track { --cor: var(--track); }
 .cor-paam { --cor: var(--paam); }
+.cor-bai { --cor: var(--bai); }
 .cor-bigode { --cor: var(--bigode); }
 .cor-atlas { --cor: var(--atlas); }
 .cor-servicos { --cor: #c8322b; }
@@ -157,6 +159,7 @@ p { margin: 0; max-width: 65ch; text-wrap: pretty; }
 
 /* Diagramas */
 .fluxo { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 2rem; margin: 0 !important; padding: 0 !important; max-width: none !important; list-style: none; }
+p + .fluxo { margin-top: 1.6rem !important; }
 .fluxo li { position: relative; margin: 0 !important; padding: 1rem; background: var(--parede); border-top: 6px solid var(--cor); }
 .fluxo li + li::before { content: ""; position: absolute; right: calc(100% + .65rem); top: 50%; width: .7rem; height: .7rem; border: solid var(--tinta); border-width: 3px 3px 0 0; transform: translateY(-50%) rotate(45deg); }
 .fluxo strong { display: block; line-height: 1.25; }

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BAI, projeto de Eduardo Comunale</title>
+  <meta name="description" content="Programa interno que confere listas de médicos com as bases de referência e mostra o motivo de cada erro.">
+  <meta name="author" content="Eduardo Comunale">
+  <meta name="theme-color" content="#ffc4d9">
+  <meta property="og:title" content="BAI, projeto de Eduardo Comunale">
+  <meta property="og:description" content="Programa interno que confere listas de médicos com as bases de referência e mostra o motivo de cada erro.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:url" content="https://educomunaledev.github.io/projetos/bai.html">
+  <meta property="og:image" content="https://educomunaledev.github.io/assets/img/capa-pt.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Página inicial de Eduardo Comunale, com cinco pastas coloridas">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://educomunaledev.github.io/projetos/bai.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://educomunaledev.github.io/projetos/bai.html">
+  <link rel="alternate" hreflang="en" href="https://educomunaledev.github.io/en/projects/bai.html">
+  <link rel="alternate" hreflang="x-default" href="https://educomunaledev.github.io/projetos/bai.html">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="cabeca">
+    <p class="nome"><a href="../index.html">Eduardo Comunale</a></p>
+    <p>Analista de dados. Crio sites, sistemas e soluções de dados.</p>
+    <div class="idioma" role="group" aria-label="Idioma"><span aria-current="true">PT</span><a href="../en/projects/bai.html" lang="en" hreflang="en" aria-label="EN, English version">EN</a></div>
+  </header>
+  <nav class="gaveta aberta" aria-label="Pastas">
+    <a class="pasta p1 cor-bai" href="../index.html#projetos" aria-current="true"><span class="aba">Projetos</span></a>
+    <a class="pasta p2" href="../index.html#sobre"><span class="aba">Quem sou</span></a>
+    <a class="pasta p3" href="../index.html#ferramentas"><span class="aba">Ferramentas</span></a>
+    <a class="pasta p4" href="../index.html#servicos"><span class="aba">Serviços</span></a>
+    <a class="pasta p5" href="../index.html#contato"><span class="aba">Contato</span></a>
+  </nav>
+  <main id="conteudo">
+    <div class="pasta-aberta cor-bai">
+    <section class="capa">
+      <div class="faixa">
+        <h1>BAI</h1>
+        <p>Programa interno que confere listas de médicos com as bases de referência e mostra o motivo de cada erro.</p>
+        <span class="selo">Ferramenta interna, desenvolvida durante meu trabalho na IQVIA</span>
+
+      </div>
+    </section>
+    <div class="faixa perguntas">
+      <section>
+        <h2>Onde eu estava?</h2>
+        <div>
+          <p>Em março de 2026 entrei na IQVIA como analista de Business Intelligence (BI) e efetividade da força de vendas (SFE). É a área que usa dados para orientar o trabalho das equipes comerciais.</p>
+          <p>Uma parte desse trabalho depende de planilhas com listas de médicos: registro profissional (CRM), estado, nome e especialidade.</p>
+        </div>
+      </section>
+      <section>
+        <h2>Qual era a necessidade?</h2>
+        <div>
+          <p>As listas tinham erros: CRM escrito de vários jeitos, nome que não batia com o registro, especialidade errada. Um único número trocado pode apontar para outro médico.</p>
+          <p>Faltava um jeito prático de:</p>
+          <ul>
+            <li><strong>Conferir listas inteiras,</strong> e não um médico de cada vez.</li>
+            <li><strong>Explicar cada erro,</strong> para saber o que corrigir.</li>
+            <li><strong>Acompanhar as correções,</strong> para ver o que foi resolvido e o que continua errado.</li>
+            <li><strong>Fazer tudo isso sem programar,</strong> em uma tela simples.</li>
+          </ul>
+        </div>
+      </section>
+      <section class="larga">
+        <h2>O que eu criei?</h2>
+        <div>
+          <p>Criei a BAI (Business Analytics &amp; Insights), um programa para Windows: a pessoa arrasta a planilha, confere as colunas que ele reconheceu e recebe o resultado.</p>
+          <ol class="fluxo">
+            <li><strong>Lista</strong><span>A planilha chega do jeito que veio, sem precisar arrumar antes</span></li>
+            <li><strong>Padrão</strong><span>Os registros são escritos todos no mesmo formato</span></li>
+            <li><strong>Conferência</strong><span>Cada médico é procurado nas bases, uma depois da outra</span></li>
+            <li><strong>Resultado</strong><span>Um arquivo com os certos e outro com os erros e o motivo</span></li>
+          </ol>
+        </div>
+      </section>
+      <section class="larga">
+        <h2>Como é na tela?</h2>
+        <div>
+          <div class="galeria">
+            <figure class="tela grande"><img src="../assets/img/bai-validar.webp" srcset="../assets/img/bai-validar-800.webp 800w, ../assets/img/bai-validar.webp 1600w" sizes="(max-width: 56rem) 92vw, 70rem" width="1600" height="941" alt="Resultado de uma validação na BAI, com a porcentagem de certos e a lista de erros" loading="lazy"><figcaption>Validação: quantos estão certos e, em cada erro, o que veio na lista e o que a base diz.</figcaption></figure>
+            <figure class="tela"><img src="../assets/img/bai-enriquecer.webp" srcset="../assets/img/bai-enriquecer-800.webp 800w, ../assets/img/bai-enriquecer.webp 1600w" sizes="(max-width: 56rem) 92vw, 45vw" width="1600" height="941" alt="Lista completada com endereço, telefone e e-mail" loading="lazy"><figcaption>Enriquecer: completa a lista com endereço, telefone e e-mail.</figcaption></figure>
+            <figure class="tela"><img src="../assets/img/bai-buscar.webp" srcset="../assets/img/bai-buscar-800.webp 800w, ../assets/img/bai-buscar.webp 1600w" sizes="(max-width: 56rem) 92vw, 45vw" width="1600" height="941" alt="Busca de um registro com o que cada base tem sobre ele" loading="lazy"><figcaption>Busca: um registro e o que cada base tem sobre ele, lado a lado.</figcaption></figure>
+            <figure class="tela grande"><img src="../assets/img/bai-inicio.webp" srcset="../assets/img/bai-inicio-800.webp 800w, ../assets/img/bai-inicio.webp 1600w" sizes="(max-width: 56rem) 92vw, 70rem" width="1600" height="941" alt="Tela inicial da BAI com as tarefas e as últimas execuções" loading="lazy"><figcaption>Início: a pessoa escolhe o que quer fazer e o programa faz as perguntas.</figcaption></figure>
+          </div>
+          <p class="legenda">Pessoas, registros, contatos e resultados são inventados. Os nomes das bases foram trocados.</p>
+          <div class="tambem">
+            <h3>E também</h3>
+          <ul>
+            <li><strong>Outras profissões.</strong> Reconhece registros de enfermagem, farmácia, nutrição e outros conselhos.</li>
+            <li><strong>Empresas.</strong> Confere CNPJ, razão social e endereço de estabelecimentos.</li>
+            <li><strong>CRM pelo nome.</strong> Para listas que chegam só com os nomes.</li>
+            <li><strong>Histórico.</strong> Compara a nova versão da lista com a anterior.</li>
+            <li><strong>Ajuda.</strong> Manual dentro do programa e um código em cada erro.</li>
+            <li><strong>Atualização.</strong> A versão nova chega sozinha para quem usa.</li>
+          </ul>
+          </div>
+        </div>
+      </section>
+      <section>
+        <h2>Quais cuidados tomei?</h2>
+        <div>
+          <ul>
+            <li><strong>Dados pessoais.</strong> Todo o desenvolvimento foi feito com dados inventados.</li>
+            <li><strong>Nada é alterado.</strong> A planilha original e os bancos de dados são só lidos. O resultado sai em um arquivo novo.</li>
+            <li><strong>Tudo fica no lugar.</strong> O programa roda no computador de quem usa, com as permissões que a pessoa já tem.</li>
+          </ul>
+        </div>
+      </section>
+      <section>
+        <h2>Qual foi meu papel?</h2>
+        <div>
+          <p>Levantei a necessidade, defini as regras de conferência, desenhei as telas e desenvolvi o programa, os testes e o manual. Também incluí pedidos da área e dos meus gestores, como conferir outras informações além do CRM.</p>
+        </div>
+      </section>
+      <section>
+        <h2>Com o que foi feito?</h2>
+        <div>
+          <ul>
+            <li>Python e FastAPI</li>
+            <li>Pandas para ler e tratar as planilhas</li>
+            <li>SQL Server e Excel como bases de consulta</li>
+            <li>SQLite para as cópias de trabalho</li>
+            <li>HTML, CSS e JavaScript puro nas telas</li>
+            <li>pytest, com mais de 500 testes automatizados</li>
+          </ul>
+        </div>
+      </section>
+      <section>
+        <h2>Por que não há link?</h2>
+        <div>
+          <p>A BAI é uma ferramenta interna. Por isso, o programa, o código e as bases não são públicos. Esta página mostra a ideia e as telas, com dados inventados.</p>
+        </div>
+      </section>
+    </div>
+    </div>
+
+    <a class="proximo cor-atlas" href="atlas.html"><span>Próximo projeto</span><strong>Atlas</strong></a>
+    <section class="secao contato" id="contato" aria-labelledby="t-contato">
+      <div class="faixa">
+        <h2 id="t-contato">Vamos conversar?</h2>
+        <p>Uma mensagem curta já basta: o que você quer resolver, para quem é e se existe um prazo.</p>
+        <div class="acoes">
+          <a class="botao" href="https://www.linkedin.com/in/eduardo-comunale-3454b9199/">Falar comigo no LinkedIn</a>
+          <a class="botao botao-claro" href="https://www.workana.com/freelancer/3c12505cf82c3c7f54719d3dfa0794f3">Ver perfil na Workana</a>
+          <a class="botao botao-claro" href="https://github.com/educomunaledev">Ver meu GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="rodape">
+    <div class="faixa">
+      <span>Criado e desenvolvido por Eduardo Comunale, 2026</span>
+      <a href="../assets/fonts/ONEST-OFL.txt">Licença da fonte Onest</a>
+    </div>
+  </footer>
+</body>
+</html>
