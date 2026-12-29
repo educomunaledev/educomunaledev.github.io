@@ -161,6 +161,11 @@ p { margin: 0; max-width: 65ch; text-wrap: pretty; }
 .legenda { margin-top: .75rem; font-size: .9rem; color: var(--suave); }
 .oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
+@media (min-width: 56.01rem) and (max-width: 70rem) {
+  .cabeca { flex-wrap: nowrap; align-items: center; padding-top: .6rem; }
+  .cabeca p:not(.nome) { font-size: 1rem; line-height: 1.25; }
+  .nome, .idioma { flex: none; }
+}
 @media (max-width: 56rem) {
   .cabeca { display: block; height: 6.2rem; padding-top: 1rem; }
   .cabeca p:not(.nome) { font-size: 1rem; line-height: 1.45; }
