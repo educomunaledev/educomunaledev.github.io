@@ -39,7 +39,7 @@ button { font: inherit; color: inherit; }
 .pergunta { grid-row: 2; margin-top: 2.5rem; }
 .rola .pergunta { margin-top: 0; }
 .frase h1 { max-width: 11ch; }
-.frase h1, .js .pergunta h2 { font-size: clamp(3rem, min(7.4vw, 13.5vh), 7.5rem); font-weight: 900; letter-spacing: -.06em; line-height: .9; }
+.frase h1, .js .pergunta h2 { font-size: clamp(3rem, min(7.4vw, 13.5vh), 7.5rem); font-weight: 900; letter-spacing: -.06em; line-height: .98; }
 .js .pergunta h2 { max-width: 13ch; font-size: clamp(2.1rem, min(4.6vw, 8.5vh), 4.6rem); }
 .frase p, .pergunta p { max-width: 34rem; margin-top: 1.1rem; font-size: 1.15rem; }
 .acoes { display: flex; flex-wrap: wrap; gap: .7rem; }

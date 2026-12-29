@@ -124,6 +124,7 @@ p { margin: 0; max-width: 65ch; text-wrap: pretty; }
 .capa .faixa { padding-inline: clamp(.65rem, 2vw, 2rem); }
 .capa { background: var(--cor); color: #fff; padding-block: clamp(1.5rem, 4vw, 3.5rem); }
 .capa h1 { margin-left: -.05em; font-size: clamp(4rem, 19.500vw, 17rem); font-weight: 900; letter-spacing: -.06em; line-height: .84; }
+.capa h1.desce { padding-bottom: .2em; } /* nomes com letra que desce, como o g */
 .capa p { margin-top: 1.25rem; font-size: 1.2rem; max-width: 52ch; }
 .capa .selo { margin-top: 1.5rem; font-size: .95rem; }
 .capa .botao { background: #fff; border-color: #fff; color: var(--tinta); }
@@ -150,7 +151,7 @@ p { margin: 0; max-width: 65ch; text-wrap: pretty; }
 
 .proximo { display: block; padding: clamp(2rem, 5vw, 4rem) var(--margem) 0; background: var(--cor); color: #fff; text-align: center; text-decoration: none; overflow: hidden; }
 .proximo span { font-size: 1.2rem; font-weight: 650; }
-.proximo strong { display: block; padding-bottom: .12em; font-size: clamp(4rem, 19.5vw, 17rem); font-weight: 900; letter-spacing: -.06em; line-height: 1; transition: transform .3s; }
+.proximo strong { display: block; padding-bottom: .19em; font-size: clamp(4rem, 19.5vw, 17rem); font-weight: 900; letter-spacing: -.06em; line-height: 1; transition: transform .3s; }
 .proximo:hover strong { transform: translateY(-.06em); }
 .proximo:focus-visible { outline-color: #fff; outline-offset: -8px; }
 
