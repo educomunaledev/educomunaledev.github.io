@@ -125,6 +125,7 @@ main > section { padding: 0 clamp(.6rem, 2vw, 2rem) clamp(.6rem, 2vw, 2rem); bac
   .p3 .papel.nota { left: auto; right: 1.5%; padding-inline: .5rem; }
   .adesivo { width: calc(var(--passo) * .52); }
   .adesivo:first-of-type { display: none; }
+  .adesivo:nth-of-type(2) { width: calc(var(--passo) * .39); }
   .adesivo:nth-of-type(3) { --ax: 80% !important; }
   .p2 .papel, .p4 .papel { --px: 5% !important; }
   .p5 .papel { --px: 60% !important; }
