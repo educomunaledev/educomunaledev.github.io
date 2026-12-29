@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Rebobina, projeto de Eduardo Comunale</title>
-  <meta name="description" content="Aperte uma tecla e salve em vídeo os últimos minutos do jogo. O nome é provisório.">
+  <meta name="description" content="Aperte uma tecla e salve em vídeo os últimos minutos do jogo. Pensado para PC de baixo custo. O nome é provisório.">
   <meta name="author" content="Eduardo Comunale">
   <meta name="theme-color" content="#ffc4d9">
   <meta property="og:title" content="Rebobina, projeto de Eduardo Comunale">
-  <meta property="og:description" content="Aperte uma tecla e salve em vídeo os últimos minutos do jogo. O nome é provisório.">
+  <meta property="og:description" content="Aperte uma tecla e salve em vídeo os últimos minutos do jogo. Pensado para PC de baixo custo. O nome é provisório.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:locale:alternate" content="en_US">
@@ -25,6 +25,8 @@
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../assets/fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/rebobina.css">
+  <script src="../assets/js/rebobina.js" defer></script>
 </head>
 <body>
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -45,7 +47,7 @@
     <section class="capa">
       <div class="faixa">
         <h1>Rebobina</h1>
-        <p>Aperte uma tecla e salve em vídeo os últimos minutos do jogo. O nome é provisório.</p>
+        <p>Aperte uma tecla e salve em vídeo os últimos minutos do jogo. Pensado para PC de baixo custo. O nome é provisório.</p>
         <span class="selo">Em desenvolvimento</span>
 
       </div>
@@ -54,7 +56,39 @@
       <section>
         <h2>Que problema resolve?</h2>
         <div>
-          <p>A melhor jogada acontece quando ninguém está gravando. Deixar a gravação ligada o tempo todo ocupa disco e pode pesar no jogo.</p>
+          <p>A melhor jogada acontece quando ninguém está gravando. Deixar a gravação ligada o tempo todo ocupa disco e pode pesar no jogo, ainda mais em um computador simples.</p>
+        </div>
+      </section>
+      <section class="larga">
+        <h2>Veja funcionando</h2>
+        <div>
+          <div class="rb" role="group" aria-label="Demonstração do Rebobina" data-pausar="Pausar" data-rodar="Rodar" data-salvo="Salvo: {n}" data-fim="O clipe acabou. Salve outro quando quiser.">
+            <div class="rb-jogo"><canvas width="960" height="440" role="img" aria-label="Jogo inventado rodando sozinho: um boneco corre e pula caixas"></canvas><button type="button" class="rb-pausa">Pausar</button></div>
+            <div class="rb-trecho"><p>Trecho guardado agora</p><canvas width="1200" height="92" aria-hidden="true"></canvas></div>
+            <div class="rb-acao"><button type="button" class="rb-f8"><kbd>F8</kbd><span>Salvar os últimos 12 segundos</span></button><p role="status">Aperte o botão ou a tecla F8.</p></div>
+            <div class="rb-clipe"><p class="rb-nome">Clipe salvo</p><div class="rb-tela"><canvas width="960" height="440" aria-hidden="true"></canvas><p class="rb-vazio">O clipe aparece aqui depois que você salvar.</p></div><div class="rb-barra" aria-hidden="true"><i></i></div><button type="button" class="rb-rever" hidden>Rever o clipe</button></div>
+          </div>
+          <p class="legenda">Simulação feita para esta página, com um jogo inventado e um trecho de 12 segundos. No programa, você escolhe de 30 segundos a 10 minutos.</p>
+        </div>
+      </section>
+      <section>
+        <h2>Por que é para PC de baixo custo?</h2>
+        <div>
+          <p>O Rebobina foi pensado para quem joga em um computador simples, onde cada parte da máquina já está ocupada com o jogo.</p>
+          <ul>
+            <li><strong>Quase não usa memória.</strong> O trecho recente fica no disco, e não na RAM.</li>
+            <li><strong>Poupa o processador.</strong> Quem comprime o vídeo é a placa de vídeo, em uma parte dela feita só para isso.</li>
+            <li><strong>É pequeno.</strong> Um único arquivo com cerca de 350 KB, sem nada para instalar junto.</li>
+            <li><strong>Fica parado quando não há jogo.</strong> Esperando, usa 0% do processador e de 10 a 24 MB de memória no meu computador.</li>
+            <li><strong>Tem opção leve.</strong> Dá para gravar em 720p, a 30 quadros por segundo, com imagem leve.</li>
+          </ul>
+          <p>A placa de vídeo precisa saber gravar em H.264, o que quase todas as atuais fazem.</p>
+        </div>
+      </section>
+      <section>
+        <h2>Como é o programa?</h2>
+        <div>
+          <figure class="tela janela-real"><img src="../assets/img/rebobina-janela.png" width="360" height="303" alt="Janela do Rebobina com pasta, duração, vídeo, imagem, tecla e botões" loading="lazy"><figcaption>Esta é a janela inteira. Você escolhe a duração, a qualidade e a tecla, e pode esquecer que ele está ali.</figcaption></figure>
         </div>
       </section>
       <section>
@@ -104,8 +138,8 @@
       <section>
         <h2>O que ainda falta?</h2>
         <div>
-          <p>A gravação da tela, a sincronia do som e as opções de qualidade foram testadas em um computador com placa NVIDIA. Faltam os testes dentro de jogos e em placas AMD e Intel.</p>
-          <p>Ainda não há download público nem imagens do programa.</p>
+          <p>A gravação da tela, a sincronia do som e as opções de qualidade foram testadas em um computador com placa NVIDIA. Faltam os testes dentro de jogos, em computadores simples e em placas AMD e Intel.</p>
+          <p>Ainda não há download público.</p>
         </div>
       </section>
     </div>

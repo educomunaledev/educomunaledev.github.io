@@ -1,0 +1,31 @@
+/* Demonstração do Rebobina */
+.rb { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); grid-template-areas: "jogo clipe" "trecho trecho" "acao acao"; gap: 1.25rem 1.75rem; padding: clamp(.9rem, 2.5vw, 2rem); border-radius: .5rem; background: #2b0b1f; color: #fff; }
+.rb canvas { display: block; width: 100%; height: auto; }
+.rb p { max-width: none; margin: 0; }
+.rb-jogo { grid-area: jogo; position: relative; align-self: start; }
+.rb-jogo canvas, .rb-tela { border-radius: .4rem; overflow: hidden; }
+.rb-pausa { position: absolute; right: .6rem; bottom: .6rem; }
+.rb button { font: inherit; cursor: pointer; }
+.rb-pausa, .rb-rever { padding: .35rem .8rem; border: 0; border-radius: .3rem; background: #fff; color: #4a0b34; font-size: .95rem; font-weight: 600; }
+.rb-pausa:hover, .rb-rever:hover { background: #ffcb3d; }
+.rb :focus-visible { outline-color: #ffcb3d; }
+.rb-trecho { grid-area: trecho; }
+.rb-trecho p { margin-bottom: .4rem; font-size: .95rem; }
+.rb-trecho canvas { border-radius: .3rem; }
+.rb-acao { grid-area: acao; display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; }
+.rb-f8 { display: flex; align-items: center; gap: .9rem; padding: .5rem 1.2rem .5rem .5rem; border: 0; border-radius: .5rem; background: #ffcb3d; color: #4a0b34; font-weight: 700; text-align: left; }
+.rb-f8 kbd { display: grid; place-items: center; width: 3.2rem; height: 2.8rem; border-radius: .35rem; background: #fff; box-shadow: 0 .3rem 0 #c8322b; font: 800 1.2rem Onest, sans-serif; transition: transform .1s, box-shadow .1s; }
+.rb-f8:active kbd, .rb-f8.apertada kbd { transform: translateY(.25rem); box-shadow: 0 .05rem 0 #c8322b; }
+.rb-clipe { grid-area: clipe; display: flex; flex-direction: column; }
+.rb-nome { margin-bottom: .5rem !important; font-weight: 700; overflow-wrap: anywhere; }
+.rb-tela { position: relative; background: #471532; }
+.rb-vazio { position: absolute; inset: 0; display: grid; place-items: center; padding: 1rem; text-align: center; font-size: .95rem; }
+.rb-cheio .rb-vazio { display: none; }
+.rb-barra { height: .4rem; margin-top: .6rem; border-radius: 1rem; background: #6d3353; overflow: hidden; }
+.rb-barra i { display: block; height: 100%; background: #ffcb3d; transform: scaleX(0); transform-origin: left; }
+.rb-rever { align-self: start; margin-top: .75rem; }
+.janela-real img { width: 360px; max-width: 100%; border: 0; border-radius: .5rem; box-shadow: 0 .8rem 2rem rgb(74 11 52 / .25); }
+.janela-real figcaption { margin-top: 1rem; max-width: 40ch; }
+@media (max-width: 56rem) {
+  .rb { grid-template-columns: minmax(0, 1fr); grid-template-areas: "jogo" "trecho" "acao" "clipe"; }
+}

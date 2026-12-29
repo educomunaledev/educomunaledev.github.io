@@ -143,6 +143,10 @@ p { margin: 0; max-width: 65ch; text-wrap: pretty; }
 .larga h2 { margin-bottom: 1.5rem; }
 .galeria { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
 .galeria .grande { grid-column: 1 / -1; }
+.galeria.celulares { grid-template-columns: repeat(3, minmax(0, 17rem)); gap: 2rem clamp(1.5rem, 5vw, 4rem); }
+.celulares .tela img { border-radius: 1.4rem; }
+.tambem { margin-top: 2.5rem; }
+.tambem ul { margin-top: .9rem; }
 
 .proximo { display: block; padding: clamp(2rem, 5vw, 4rem) var(--margem) 0; background: var(--cor); color: #fff; text-align: center; text-decoration: none; overflow: hidden; }
 .proximo span { font-size: 1.2rem; font-weight: 650; }
@@ -171,6 +175,8 @@ p { margin: 0; max-width: 65ch; text-wrap: pretty; }
   .idioma > * { padding: .25rem .6rem; }
   .aberta { height: 3.8rem; }
   .servicos, .perguntas > section, .galeria { grid-template-columns: 1fr; }
+  .galeria.celulares { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: min(15rem, 68vw); justify-content: start; overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: .75rem; }
+  .celulares .tela { scroll-snap-align: start; }
   .etapas { grid-template-columns: 1fr 1fr; }
   .fluxo { grid-auto-flow: row; }
   .fluxo li + li::before { right: auto; left: 1.5rem; top: -1.6rem; transform: rotate(135deg); }

@@ -25,6 +25,8 @@
   <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../../assets/fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../../assets/css/site.css">
+  <link rel="stylesheet" href="../../assets/css/rebobina.css">
+  <script src="../../assets/js/rebobina.js" defer></script>
 </head>
 <body>
   <a class="pular" href="#conteudo">Skip to content</a>
@@ -45,7 +47,7 @@
     <section class="capa">
       <div class="faixa">
         <h1>Rebobina</h1>
-        <p>Press a key and save the last few minutes of your game as a video. The name is provisional and means “rewind”.</p>
+        <p>Press a key and save the last few minutes of your game as a video. Designed for low-cost PCs. The name is provisional and means “rewind”.</p>
         <span class="selo">In development</span>
 
       </div>
@@ -54,7 +56,39 @@
       <section>
         <h2>What problem does it solve?</h2>
         <div>
-          <p>The best play happens when nobody is recording. Recording all the time fills up the disk and can slow the game down.</p>
+          <p>The best play happens when nobody is recording. Recording all the time fills up the disk and can slow the game down, even more so on a basic computer.</p>
+        </div>
+      </section>
+      <section class="larga">
+        <h2>See it working</h2>
+        <div>
+          <div class="rb" role="group" aria-label="Rebobina demo" data-pausar="Pause" data-rodar="Play" data-salvo="Saved: {n}" data-fim="The clip is over. Save another one whenever you like.">
+            <div class="rb-jogo"><canvas width="960" height="440" role="img" aria-label="A made-up game playing itself: a character runs and jumps over boxes"></canvas><button type="button" class="rb-pausa">Pause</button></div>
+            <div class="rb-trecho"><p>Footage being kept now</p><canvas width="1200" height="92" aria-hidden="true"></canvas></div>
+            <div class="rb-acao"><button type="button" class="rb-f8"><kbd>F8</kbd><span>Save the last 12 seconds</span></button><p role="status">Press the button or the F8 key.</p></div>
+            <div class="rb-clipe"><p class="rb-nome">Saved clip</p><div class="rb-tela"><canvas width="960" height="440" aria-hidden="true"></canvas><p class="rb-vazio">The clip shows up here after you save it.</p></div><div class="rb-barra" aria-hidden="true"><i></i></div><button type="button" class="rb-rever" hidden>Watch the clip again</button></div>
+          </div>
+          <p class="legenda">A simulation made for this page, with a made-up game and 12 seconds of footage. In the program, you choose from 30 seconds to 10 minutes.</p>
+        </div>
+      </section>
+      <section>
+        <h2>Why is it for low-cost PCs?</h2>
+        <div>
+          <p>Rebobina was designed for people who play on a basic computer, where every part of the machine is already busy with the game.</p>
+          <ul>
+            <li><strong>It barely uses memory.</strong> Recent footage stays on the disk, not in RAM.</li>
+            <li><strong>It spares the processor.</strong> The graphics card compresses the video, using a part made just for that.</li>
+            <li><strong>It is small.</strong> A single file of about 350 KB, with nothing else to install.</li>
+            <li><strong>It rests when there is no game.</strong> While waiting, it uses 0% of the processor and 10 to 24 MB of memory on my computer.</li>
+            <li><strong>It has a light option.</strong> You can record in 720p, at 30 frames per second, with light image quality.</li>
+          </ul>
+          <p>The graphics card needs to be able to record in H.264, which almost all current ones can.</p>
+        </div>
+      </section>
+      <section>
+        <h2>What does the program look like?</h2>
+        <div>
+          <figure class="tela janela-real"><img src="../../assets/img/rebobina-janela.png" width="360" height="303" alt="Rebobina window with folder, duration, video, image, key and buttons, in Portuguese" loading="lazy"><figcaption>This is the whole window. You choose the duration, the quality and the key, and can forget it is there. The program is in Portuguese.</figcaption></figure>
         </div>
       </section>
       <section>
@@ -104,8 +138,8 @@
       <section>
         <h2>What is still missing?</h2>
         <div>
-          <p>Screen recording, sound sync and quality options were tested on a computer with an NVIDIA card. Tests inside games and on AMD and Intel cards are still to come.</p>
-          <p>There is no public download or program screenshots yet.</p>
+          <p>Screen recording, sound sync and quality options were tested on a computer with an NVIDIA card. Tests inside games, on basic computers and on AMD and Intel cards are still to come.</p>
+          <p>There is no public download yet.</p>
         </div>
       </section>
     </div>
