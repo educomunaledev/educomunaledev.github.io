@@ -68,11 +68,13 @@ p { margin: 0; max-width: 65ch; text-wrap: pretty; }
 .idioma a:hover { text-decoration: underline; }
 .idioma a:focus-visible { outline-offset: -4px; }
 
-/* pasta aberta: as abas viram o menu */
-.aberta { position: sticky; z-index: 10; top: 0; display: flex; align-items: flex-end; gap: .35rem; height: 4.2rem; padding: 0 var(--lado); overflow-x: auto; overflow-y: hidden; background: var(--rosa); scrollbar-width: none; }
+/* pasta aberta: as abas viram o menu.
+   A aba aberta entra 3px no conteúdo e o fundo rosa para antes: sem fresta entre as duas partes no Safari. */
+.aberta { position: sticky; z-index: 10; top: 0; display: flex; align-items: flex-end; gap: .35rem; height: calc(4.25rem + 3px); margin-bottom: -3px; padding: 0 var(--lado); overflow-x: auto; overflow-y: hidden; background: linear-gradient(var(--rosa), var(--rosa)) 0 0 / 100% calc(100% - 3px) no-repeat; scrollbar-width: none; }
 .aberta .pasta { position: static; flex: none; color: var(--letra); text-decoration: none; }
 .aberta .aba { display: grid; place-items: center; height: 2.9rem; padding: 0 1.2rem; background: var(--cor); white-space: nowrap; border-radius: .8rem .8rem 0 0; font-size: 1.05rem; font-weight: 700; letter-spacing: -.02em; transition: height .2s; }
 .aberta .corpo, .aberta .papel, .aberta .adesivo { display: none; }
+.aberta .pasta:not([aria-current]) { margin-bottom: 3px; }
 .aberta .pasta:hover .aba { height: 3.2rem; }
 .aberta [aria-current] .aba { height: 3.6rem; font-size: 1.35rem; font-weight: 850; }
 
@@ -173,11 +175,11 @@ p + .fluxo { margin-top: 1.6rem !important; }
   .nome { flex: none; }
 }
 @media (max-width: 56rem) {
-  .cabeca { display: block; height: 6.2rem; padding: 1rem var(--lado) 0; }
+  .cabeca { display: block; height: 6.25rem; padding: 1rem var(--lado) 0; }
   .cabeca p:not(.nome) { font-size: 1rem; line-height: 1.45; }
   .idioma { position: absolute; top: .8rem; font-size: .95rem; }
   .idioma > * { padding: .25rem .6rem; }
-  .aberta { height: 3.8rem; }
+  .aberta { height: calc(3.75rem + 3px); }
   .servicos, .perguntas > section, .galeria { grid-template-columns: 1fr; }
   .galeria.celulares { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: min(15rem, 68vw); justify-content: start; overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: .75rem; }
   .celulares .tela { scroll-snap-align: start; }

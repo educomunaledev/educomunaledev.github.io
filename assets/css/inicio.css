@@ -5,8 +5,8 @@
 .fechada .pasta { position: absolute; inset: calc(5.2rem + var(--i) * var(--passo)) 0 -8rem; color: var(--letra); text-decoration: none; isolation: isolate; pointer-events: none; transition: transform .5s cubic-bezier(.3, .8, .3, 1); }
 .fechada .pasta > * { pointer-events: auto; }
 .fechada .corpo { position: absolute; z-index: 2; inset: var(--aba) 0 0; background: var(--cor); }
-.fechada .aba { position: absolute; z-index: 3; left: var(--x); top: 0; height: calc(var(--aba) + 1px); padding: .08em .42em 0; border-radius: .32em .32em 0 0; background: var(--cor); font-size: min(calc(var(--passo) * .62), 4.9vw); font-weight: 850; letter-spacing: -.055em; line-height: 1.1; white-space: nowrap; }
-.fechada .aba::before, .fechada .aba::after { content: ""; position: absolute; bottom: 0; width: .3em; height: .3em; }
+.fechada .aba { position: absolute; z-index: 3; left: var(--x); top: 0; height: calc(var(--aba) + 3px); padding: .08em .42em 0; border-radius: .32em .32em 0 0; background: var(--cor); font-size: min(calc(var(--passo) * .62), 4.9vw); font-weight: 850; letter-spacing: -.055em; line-height: 1.1; white-space: nowrap; }
+.fechada .aba::before, .fechada .aba::after { content: ""; position: absolute; bottom: 0; width: .3em; height: .3em; margin-bottom: 2px; }
 .fechada .aba::before { right: calc(100% - 1px); background: radial-gradient(circle at 0 0, #0000 69%, var(--cor) 71%); }
 .fechada .aba::after { left: calc(100% - 1px); background: radial-gradient(circle at 100% 0, #0000 69%, var(--cor) 71%); }
 .papel { position: absolute; z-index: 1; left: var(--px); top: calc(var(--aba) - var(--passo) * var(--sobe, .78)); width: calc(var(--passo) * var(--w, 1.5)); height: calc(var(--passo) * 1.6); background: #fff; color: #4a0b34; box-shadow: 0 .3rem 1rem #0004; object-fit: cover; object-position: 0 0; transform: rotate(var(--g, 0deg)); transition: transform .45s cubic-bezier(.3, 1.5, .5, 1); }
@@ -122,16 +122,19 @@ main > section { padding: 0 clamp(.6rem, 2vw, 2rem) clamp(.6rem, 2vw, 2rem); bac
   .grupos h3 { padding-top: 1rem; }
   :root { --passo: min(8rem, calc((100svh - 13rem) / 5)); }
   .fechada .aba { font-size: min(calc(var(--passo) * .56), 11.5vw); }
-  .fechada { height: calc(100svh - 6.2rem); }
+  .fechada { height: calc(100svh - 6.25rem); }
   .p2 { --x: 36%; } .p3 { --x: 5%; } .p4 { --x: 40%; } .p5 { --x: 8%; }
   .so-largo { display: none; }
   .papel { --w: 1.05 !important; }
+  /* as fotos dos projetos aparecem em leque, acima da aba */
+  .p1 .papel { left: calc(3% + var(--n) * 23.5%); top: calc(-4.5rem + var(--d, 0rem)); width: 25.5%; height: calc(var(--aba) + 5.5rem); padding: .3rem .3rem 0; }
+  .fechada .p1:hover .papel, .fechada .p1:focus-visible .papel { transform: translateY(-.3rem) rotate(calc(var(--g, 0deg) * -1)); }
   .papel.nota { --sobe: .78 !important; padding-inline: .7rem; }
   .p2 .papel.moldura { height: calc(var(--passo) * 1.08); }
   .p3 .papel.nota { left: auto; right: 1.5%; padding-inline: .5rem; }
   .adesivo { width: calc(var(--passo) * .52); }
-  .adesivo:first-of-type { display: none; }
-  .adesivo:nth-of-type(2) { width: calc(var(--passo) * .39); }
+  .adesivo:first-of-type { --ax: 60% !important; }
+  .adesivo:nth-of-type(-n + 2) { width: calc(var(--passo) * .39); }
   .adesivo:nth-of-type(3) { --ax: 80% !important; }
   .p2 .papel, .p4 .papel { --px: 5% !important; }
   .p5 .papel { --px: 60% !important; }
