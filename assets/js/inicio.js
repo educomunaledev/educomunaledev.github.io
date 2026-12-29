@@ -17,7 +17,10 @@
     document.title = `${t.textContent}, Eduardo Comunale`;
     gaveta.scrollLeft = pastas[k].offsetLeft - gaveta.clientWidth / 3;
     if (foco) t.focus({ preventScroll: true });
-    if (alvo !== partes[k]) alvo.scrollIntoView({ behavior: "instant" });
+    if (alvo !== partes[k]) {
+      partes[k].querySelector(".folha").style.animation = "none"; // a animação desloca o destino
+      alvo.scrollIntoView({ behavior: "instant" });
+    }
   }
   pastas.forEach((p, k) => p.addEventListener("click", (e) => {
     if (e.ctrlKey || e.metaKey || e.shiftKey || !gaveta.classList.contains("fechada") || calmo.matches) return;

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pé de Vento, a bike workshop (made-up website)</title>
+  <meta name="description" content="Demo website by Eduardo Comunale: quotes and bookings for a made-up bike workshop.">
+  <meta name="author" content="Eduardo Comunale">
+  <meta name="theme-color" content="#bfe2f5">
+  <meta property="og:title" content="Pé de Vento, a bike workshop (made-up website)">
+  <meta property="og:description" content="A demo website with quotes and bookings. The workshop is made up.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://educomunaledev.github.io/en/demos/bike-workshop.html">
+  <meta property="og:image" content="https://educomunaledev.github.io/assets/img/capa-oficina-en.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://educomunaledev.github.io/en/demos/bike-workshop.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://educomunaledev.github.io/demos/oficina-bicicletas.html">
+  <link rel="alternate" hreflang="en" href="https://educomunaledev.github.io/en/demos/bike-workshop.html">
+  <link rel="alternate" hreflang="x-default" href="https://educomunaledev.github.io/demos/oficina-bicicletas.html">
+  <link rel="icon" href="../../assets/img/oficina.svg" type="image/svg+xml">
+  <link rel="preload" href="../../assets/fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/css/oficina.css">
+  <script src="../../assets/js/oficina.js" defer></script>
+</head>
+<body>
+  <script>document.documentElement.classList.add("js")</script>
+  <a class="pular" href="#conteudo">Skip to content</a>
+  <aside class="aviso" aria-label="About this demo">
+    <p>Demo website. The workshop, prices and times are made up.</p>
+    <a href="../index.html#demonstracoes">Back to the portfolio</a>
+    <a href="../../demos/oficina-bicicletas.html" lang="pt-BR" hreflang="pt-BR">Português</a>
+  </aside>
+  <header class="topo">
+    <a class="logo" href="#conteudo"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16.5" fill="none" stroke="currentColor" stroke-width="5"/><path d="M20 6v28M7.900 13l24.200 14M7.900 27l24.200-14" stroke="currentColor" stroke-width="2"/></svg>Pé de Vento</a>
+    <nav aria-label="Main">
+      <a href="#revisoes">Tune-ups</a>
+      <a href="#como">How it works</a>
+      <a href="#visita">Find us</a>
+      <a href="#duvidas">Questions</a>
+    </nav>
+    <a class="botao" href="#agendar">Book</a>
+  </header>
+  <main id="conteudo">
+    <section class="abertura" id="abertura" aria-labelledby="titulo">
+      <div class="palco">
+        <svg class="cidade" viewBox="0 0 2600 320" aria-hidden="true"><path fill="#a3d1ea" d="M0 320V172h130V320ZM130 320V69h90V320ZM220 320V64h90V320ZM324 320V61h160V320ZM524 320V193h160V320ZM724 320V112h130V320ZM854 320V70h160V320ZM1054 320V108h160V320ZM1214 320V91h160V320ZM1388 320V74h110V320ZM1512 320V121h160V320ZM1672 320V165h160V320ZM1872 320V54h110V320ZM1996 320V71h130V320ZM2166 320V68h90V320ZM2256 320V127h160V320ZM2416 320V97h160V320Z"/><path fill="#d7eefa" d="M18 194h14v18h-14ZM18 232h14v18h-14ZM48 194h14v18h-14ZM48 232h14v18h-14ZM78 194h14v18h-14ZM78 232h14v18h-14ZM78 270h14v18h-14ZM148 91h14v18h-14ZM148 167h14v18h-14ZM148 205h14v18h-14ZM178 91h14v18h-14ZM178 129h14v18h-14ZM178 205h14v18h-14ZM178 281h14v18h-14ZM238 86h14v18h-14ZM238 162h14v18h-14ZM238 200h14v18h-14ZM238 276h14v18h-14ZM268 86h14v18h-14ZM268 124h14v18h-14ZM268 162h14v18h-14ZM268 200h14v18h-14ZM268 276h14v18h-14ZM342 121h14v18h-14ZM342 159h14v18h-14ZM342 197h14v18h-14ZM342 273h14v18h-14ZM372 83h14v18h-14ZM372 121h14v18h-14ZM372 159h14v18h-14ZM372 197h14v18h-14ZM372 273h14v18h-14ZM402 83h14v18h-14ZM402 121h14v18h-14ZM402 159h14v18h-14ZM402 235h14v18h-14ZM432 83h14v18h-14ZM432 121h14v18h-14ZM432 235h14v18h-14ZM432 273h14v18h-14ZM572 215h14v18h-14ZM602 215h14v18h-14ZM742 172h14v18h-14ZM742 248h14v18h-14ZM772 134h14v18h-14ZM772 172h14v18h-14ZM772 210h14v18h-14ZM772 286h14v18h-14ZM802 172h14v18h-14ZM802 210h14v18h-14ZM802 248h14v18h-14ZM802 286h14v18h-14ZM872 92h14v18h-14ZM872 130h14v18h-14ZM872 168h14v18h-14ZM872 282h14v18h-14ZM902 92h14v18h-14ZM902 130h14v18h-14ZM902 168h14v18h-14ZM902 206h14v18h-14ZM902 244h14v18h-14ZM902 282h14v18h-14ZM932 92h14v18h-14ZM932 130h14v18h-14ZM932 168h14v18h-14ZM932 206h14v18h-14ZM962 92h14v18h-14ZM962 206h14v18h-14ZM1072 130h14v18h-14ZM1072 168h14v18h-14ZM1072 206h14v18h-14ZM1072 244h14v18h-14ZM1102 130h14v18h-14ZM1102 168h14v18h-14ZM1102 244h14v18h-14ZM1102 282h14v18h-14ZM1132 130h14v18h-14ZM1132 244h14v18h-14ZM1132 282h14v18h-14ZM1162 130h14v18h-14ZM1162 282h14v18h-14ZM1232 113h14v18h-14ZM1232 151h14v18h-14ZM1232 189h14v18h-14ZM1262 113h14v18h-14ZM1262 189h14v18h-14ZM1262 227h14v18h-14ZM1292 113h14v18h-14ZM1292 265h14v18h-14ZM1322 151h14v18h-14ZM1322 227h14v18h-14ZM1406 96h14v18h-14ZM1406 134h14v18h-14ZM1436 96h14v18h-14ZM1436 134h14v18h-14ZM1436 172h14v18h-14ZM1436 248h14v18h-14ZM1436 286h14v18h-14ZM1466 210h14v18h-14ZM1466 248h14v18h-14ZM1530 181h14v18h-14ZM1530 219h14v18h-14ZM1530 257h14v18h-14ZM1560 143h14v18h-14ZM1560 181h14v18h-14ZM1590 181h14v18h-14ZM1620 143h14v18h-14ZM1690 187h14v18h-14ZM1690 263h14v18h-14ZM1720 263h14v18h-14ZM1750 225h14v18h-14ZM1750 263h14v18h-14ZM1780 225h14v18h-14ZM1780 263h14v18h-14ZM1890 190h14v18h-14ZM1890 228h14v18h-14ZM1890 266h14v18h-14ZM1920 76h14v18h-14ZM1920 190h14v18h-14ZM1920 266h14v18h-14ZM1950 152h14v18h-14ZM1950 190h14v18h-14ZM1950 228h14v18h-14ZM1950 266h14v18h-14ZM2014 93h14v18h-14ZM2014 131h14v18h-14ZM2014 207h14v18h-14ZM2014 245h14v18h-14ZM2014 283h14v18h-14ZM2044 131h14v18h-14ZM2044 207h14v18h-14ZM2044 245h14v18h-14ZM2044 283h14v18h-14ZM2074 93h14v18h-14ZM2074 131h14v18h-14ZM2074 169h14v18h-14ZM2074 207h14v18h-14ZM2074 283h14v18h-14ZM2184 90h14v18h-14ZM2184 166h14v18h-14ZM2184 204h14v18h-14ZM2214 90h14v18h-14ZM2214 128h14v18h-14ZM2214 166h14v18h-14ZM2214 204h14v18h-14ZM2214 242h14v18h-14ZM2214 280h14v18h-14ZM2274 187h14v18h-14ZM2274 225h14v18h-14ZM2304 149h14v18h-14ZM2304 187h14v18h-14ZM2304 225h14v18h-14ZM2334 263h14v18h-14ZM2364 149h14v18h-14ZM2364 263h14v18h-14ZM2434 119h14v18h-14ZM2434 195h14v18h-14ZM2434 233h14v18h-14ZM2434 271h14v18h-14ZM2464 119h14v18h-14ZM2464 271h14v18h-14ZM2494 119h14v18h-14ZM2494 157h14v18h-14ZM2494 195h14v18h-14ZM2494 271h14v18h-14ZM2524 157h14v18h-14ZM2524 233h14v18h-14Z"/></svg>
+        <div class="frase" id="frase">
+          <h1 id="titulo">Your bike, ready to ride.</h1>
+          <p>A neighborhood workshop for people who ride every day. We agree on the price first, so there are no surprises.</p>
+          <p class="acoes"><a class="botao" href="#orcamento" id="montar">Build my quote</a><a class="botao branco" href="#revisoes">See tune-ups</a></p>
+        </div>
+        <div class="pergunta" id="orcamento">
+          <h2>What is bothering you?</h2>
+          <p>Tap a part of the bike.</p>
+        </div>
+        <div class="painel-parte" id="painel">
+          <div class="partes" role="group" aria-label="Bike parts" id="partes"></div>
+          <div class="parte" id="parte" aria-live="polite">
+            <noscript><p>Turn on JavaScript to build a quote.</p></noscript>
+          </div>
+        </div>
+        <div class="ciclovia">
+        <svg class="bike" id="bike" viewBox="60 90 890 480" aria-hidden="true">
+          <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <g data-parte="pneus"><g class="peca" style="--dx:60px;--dy:20px;--mx:-40px;--my:-420px;--g:-90deg" data-o="3"><g class="roda" style="transform-origin:250px 400px"><circle class="pneu" cx="250" cy="400" r="150"/><circle class="aro" cx="250" cy="400" r="133"/><path class="raios" d="M250 400L383 400M250 400L372 454M250 400L339 499M250 400L291 526M250 400L236 532M250 400L184 515M250 400L142 478M250 400L120 428M250 400L120 372M250 400L142 322M250 400L183 285M250 400L236 268M250 400L291 274M250 400L339 301M250 400L372 346"/></g><circle class="toque" cx="250" cy="400" r="141"/></g><g class="peca" style="--dx:560px;--dy:-330px;--mx:50px;--my:-330px;--g:160deg" data-o="4"><g class="roda" style="transform-origin:760px 400px"><circle class="pneu" cx="760" cy="400" r="150"/><circle class="aro" cx="760" cy="400" r="133"/><path class="raios" d="M760 400L893 400M760 400L882 454M760 400L849 499M760 400L801 526M760 400L746 532M760 400L694 515M760 400L652 478M760 400L630 428M760 400L630 372M760 400L652 322M760 400L694 285M760 400L746 268M760 400L801 274M760 400L849 301M760 400L882 346"/></g><circle class="toque" cx="760" cy="400" r="141"/></g></g>
+            <g data-parte="freios"><g class="peca" style="--dx:-110px;--dy:-30px;--mx:250px;--my:-480px;--g:-120deg" data-o="1"><circle class="disco" cx="250" cy="400" r="36"/><path class="grosso" d="M266 362l26 14"/></g><g class="peca" style="--dx:230px;--dy:-290px;--mx:-640px;--my:-620px;--g:140deg" data-o="2"><circle class="disco" cx="760" cy="400" r="36"/><path class="grosso" d="M738 358l-20 22"/></g><g class="peca" style="--dx:560px;--dy:60px;--mx:-440px;--my:350px;--g:50deg" data-o="8"><path class="cabo" d="M640 176c-22 20-18 40 2 62"/><path class="grosso" d="M694 146l46 26"/></g></g>
+            <g class="peca" style="--dx:300px;--dy:60px;--mx:20px;--my:30px;--g:-16deg" data-o="0"><path class="quadro-bike" d="M470 405 408 222M412 236 672 200M684 240 470 405M470 405H250M410 230 250 400"/></g><g class="peca" style="--dx:300px;--dy:40px;--mx:160px;--my:40px;--g:35deg" data-o="2"><path class="quadro-bike" d="M686 244 716 320Q726 356 760 400"/></g>
+            <g data-parte="selim"><g class="peca" style="--dx:560px;--dy:-250px;--mx:110px;--my:-400px;--g:24deg" data-o="6"><path class="grosso" d="M407 220 396 172"/><path class="selim" d="M346 158q34-14 66-6 24 6 50 6-4 16-30 16-28 0-48 6-32 2-38-22Z"/></g></g>
+            <g data-parte="guidao"><g class="peca" style="--dx:640px;--dy:170px;--mx:170px;--my:-400px;--g:-28deg" data-o="7"><path class="grosso caixa" d="M668 186 687 244"/><path class="grosso" d="M668 186 658 146"/><path class="barra" d="M612 140q46 10 82-2"/><path class="manopla" d="M690 139l46-12"/></g></g>
+            <g data-parte="corrente"><g class="peca" style="--dx:720px;--dy:70px;--mx:-230px;--my:-60px;--g:70deg" data-o="5"><path class="elos" d="M470 363 250 380M470 447 252 422"/><circle class="coroa" cx="470" cy="405" r="42"/><g class="pedivela" style="transform-origin:470px 405px"><path class="grosso" d="M470 405 516 474M470 405 424 336"/><path class="pedal" d="M494 480h46M402 330h46"/></g></g></g>
+            <g data-parte="marchas"><g class="peca" style="--dx:290px;--dy:30px;--mx:290px;--my:-330px;--g:-50deg" data-o="5"><circle class="cassete" cx="250" cy="400" r="22"/><path class="grosso" d="M254 424 270 456 252 488"/><circle class="polia" cx="270" cy="456" r="9"/><circle class="polia" cx="252" cy="488" r="9"/><circle class="toque cheio" cx="258" cy="462" r="40"/></g></g>
+          </g>
+        </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="diferenca" aria-labelledby="t-diferenca">
+      <h2 id="t-diferenca">It comes in like this. It leaves like this.</h2>
+      <div class="comparar" id="comparar">
+        <div class="lado limpa"></div>
+        <div class="lado suja"></div>
+        <span class="fio" aria-hidden="true"></span>
+        <input type="range" min="0" max="100" value="50" aria-label="Compare the bike before and after the tune-up">
+      </div>
+      <p class="legenda-lados"><span>Before</span><span>After</span></p>
+    </section>
+
+    <section class="revisoes" id="revisoes" aria-labelledby="t-revisoes">
+      <h2 id="t-revisoes">Or leave the tune-up to us</h2>
+      <div class="rolar"><table>
+        <thead><tr><td></td><th scope="col">Quick<b>R$ 90</b></th><th scope="col">Full<b>R$ 220</b></th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Adjust brakes</th><td class="sim">Yes</td><td class="sim">Yes</td></tr>
+          <tr><th scope="row">Adjust gears</th><td class="sim">Yes</td><td class="sim">Yes</td></tr>
+          <tr><th scope="row">Clean and oil the chain</th><td>No</td><td class="sim">Yes</td></tr>
+          <tr><th scope="row">Tighten the handlebar</th><td>No</td><td class="sim">Yes</td></tr>
+          <tr><th scope="row">Time in the workshop</th><td>1 hour</td><td>2.5 hours</td></tr>
+        </tbody>
+        <tfoot><tr><td></td><td><button type="button" class="botao" data-plano="rapida"></button></td><td><button type="button" class="botao" data-plano="completa"></button></td></tr></tfoot>
+      </table></div>
+    </section>
+
+    <section class="como" id="como" aria-labelledby="t-como">
+      <h2 id="t-como">How it works</h2>
+      <ol>
+        <li><h3>You book</h3><p>Choose the service, day and time. It takes a minute.</p></li>
+        <li><h3>We check it</h3><p>We look at the bike with you and confirm the price before we start.</p></li>
+        <li><h3>You ride</h3><p>We let you know when it is ready. If something is not right, we fix it for free.</p></li>
+      </ol>
+    </section>
+
+    <section class="agendar" id="agendar" aria-labelledby="t-agendar">
+      <h2 id="t-agendar">Book your visit</h2>
+      <div class="agenda">
+        <form id="form" novalidate>
+          <fieldset><legend>Day</legend><div class="opcoes" id="dias"></div></fieldset>
+          <fieldset><legend>Time</legend><div class="opcoes" id="horas"></div></fieldset>
+          <label for="nome">Your name</label>
+          <input id="nome" name="nome" autocomplete="off" maxlength="40" aria-describedby="erro">
+          <p class="erro" id="erro" role="alert"></p>
+          <button class="botao grande" type="submit">Confirm booking</button>
+          <p class="miudo">Demo: nothing is sent or stored.</p>
+        </form>
+        <div class="recibo" id="recibo" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="visita" id="visita" aria-labelledby="t-visita">
+      <div>
+        <h2 id="t-visita">Find us</h2>
+        <p class="endereco">Rua Exemplo, 100<br>Made-up neighborhood, next to the bike lane</p>
+        <p class="agora" id="agora"></p>
+        <table class="horarios"><tbody>
+          <tr><th scope="row">Monday to Friday</th><td>9 am to 6 pm</td></tr>
+          <tr><th scope="row">Saturday</th><td>9 am to 1 pm</td></tr>
+          <tr><th scope="row">Sunday</th><td>Closed, time to ride</td></tr>
+        </tbody></table>
+      </div>
+      <svg class="mapa" viewBox="0 0 600 440" role="img" aria-label="Illustrated map: the workshop is on a corner, next to the bike lane and near a park">
+        <rect width="600" height="440" fill="#dff1fa"/><path d="M0 0h190v150H0zM250 0h350v150H250zM0 210h190v230H0zM430 210h170v230H430z" fill="#e6ebf1"/><path d="M250 210h120v230H250z" fill="#9ed8a6"/>
+        <g fill="#4fa866"><circle cx="285" cy="255" r="20"/><circle cx="333" cy="300" r="26"/><circle cx="284" cy="350" r="24"/><circle cx="338" cy="400" r="18"/></g>
+        <path d="M0 194h600M400 210v230" stroke="#d1382c" stroke-width="22"/><path d="M8 194h592M400 222v218" stroke="#fff" stroke-width="3" stroke-dasharray="16 14"/>
+        <path d="M250 60h120v90H250z" fill="#ffd23f"/><path d="M310 138c-30-34-42-50-42-68a42 42 0 0 1 84 0c0 18-12 34-42 68Z" fill="#16233f"/><circle cx="310" cy="70" r="17" fill="none" stroke="#fff" stroke-width="6"/>
+        <g fill="#16233f" font-size="17" font-weight="650"><text x="16" y="174">Rua Exemplo</text><text x="446" y="244">Bike lane</text><text x="262" y="236">Park</text></g>
+      </svg>
+    </section>
+
+    <section class="duvidas" id="duvidas" aria-labelledby="t-duvidas">
+      <h2 id="t-duvidas">Common questions</h2>
+      <div>
+        <details><summary>Do I need to book?</summary><p>Not to change an inner tube. For tune-ups, yes: that way your bike does not sit around waiting.</p></details>
+        <details><summary>Are parts included?</summary><p>The new inner tube is. If another part needs replacing, we show you the price and you decide.</p></details>
+        <details><summary>Do you work on e-bikes?</summary><p>We take care of brakes, gears, tires and chains. Not motors or batteries.</p></details>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <p>Like this website? It is a demo created by Eduardo Comunale.</p>
+    <a class="botao claro" href="../index.html#contato">I want a website for my business</a>
+  </footer>
+</body>
+</html>

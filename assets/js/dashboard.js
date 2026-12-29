@@ -4,9 +4,20 @@
   const EN = document.documentElement.lang === "en", LINGUA = EN ? "en-US" : "pt-BR";
   const tx = (pt, en) => (EN ? en : pt);
   const MESES = tx("jan fev mar abr mai jun jul ago set out nov dez", "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec").split(" ");
-  const LOJAS = [{ peso: 1, ticket: 168 }, { peso: 0.72, ticket: 184 }, { peso: 0.55, ticket: 151 }];
+  const MESES_INTEIROS = tx("Janeiro Fevereiro Março Abril Maio Junho Julho Agosto Setembro Outubro Novembro Dezembro", "January February March April May June July August September October November December").split(" ");
+  const LOJAS = [
+    { nome: "Centro", peso: 1, ticket: 168, ritmo: 1.03, meta: 1.1 },
+    { nome: "Jardim", peso: 0.72, ticket: 184, ritmo: 0.95, meta: 1.08 },
+    { nome: "Estação", peso: 0.55, ticket: 151, ritmo: 1.01, meta: 1.06 },
+  ];
+  // parte da venda de cada loja que cabe a cada pessoa, e parte da meta
+  const EQUIPE = [
+    { nome: "Ana", loja: 0, parte: 0.37, meta: 0.34 }, { nome: "Bruno", loja: 0, parte: 0.34, meta: 0.33 }, { nome: "Carla", loja: 0, parte: 0.29, meta: 0.33 },
+    { nome: "Diego", loja: 1, parte: 0.54, meta: 0.5 }, { nome: "Elisa", loja: 1, parte: 0.46, meta: 0.5 },
+    { nome: "Fábio", loja: 2, parte: 0.47, meta: 0.5 }, { nome: "Gina", loja: 2, parte: 0.53, meta: 0.5 },
+  ];
   const CATEGORIAS = [
-    { nome: tx("Móveis", "Furniture"), base: 92000, alta: 0.07, pico: 6 },
+    { nome: tx("Móveis", "Furniture"), base: 92000, alta: 0.07, pico: 10 },
     { nome: tx("Cama e banho", "Bed and bath"), base: 41000, alta: 0.12, pico: 11 },
     { nome: tx("Iluminação", "Lighting"), base: 23000, alta: 0.18, pico: 6 },
     { nome: tx("Cozinha", "Kitchen"), base: 19000, alta: 0.03, pico: 9 },
@@ -14,19 +25,21 @@
   ];
   // vendas por dia e estoque em cada loja
   const PRODUTOS = [
-    { nome: tx("Luminária de mesa", "Table lamp"), dia: [6, 4, 3], estoque: [22, 30, 8] },
-    { nome: tx("Jogo de toalhas", "Towel set"), dia: [9, 5, 6], estoque: [40, 61, 20] },
-    { nome: tx("Almofada lisa", "Plain cushion"), dia: [7, 8, 3], estoque: [90, 35, 48] },
-    { nome: tx("Conjunto de potes", "Container set"), dia: [5, 4, 4], estoque: [160, 90, 70] },
-    { nome: tx("Estante baixa", "Low bookcase"), dia: [1, 1, 1], estoque: [34, 12, 41] },
+    { nome: tx("Luminária de mesa", "Table lamp"), cat: 2, dia: [6, 4, 3], estoque: [22, 30, 8] },
+    { nome: tx("Jogo de toalhas", "Towel set"), cat: 1, dia: [9, 5, 6], estoque: [40, 61, 20] },
+    { nome: tx("Almofada lisa", "Plain cushion"), cat: 4, dia: [7, 8, 3], estoque: [90, 35, 48] },
+    { nome: tx("Conjunto de potes", "Container set"), cat: 3, dia: [5, 4, 4], estoque: [160, 90, 70] },
+    { nome: tx("Estante baixa", "Low bookcase"), cat: 0, dia: [1, 1, 1], estoque: [34, 12, 41] },
   ];
 
   const $ = (id) => document.getElementById(id);
   const real = new Intl.NumberFormat(LINGUA, { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
   const realExato = new Intl.NumberFormat(LINGUA, { style: "currency", currency: "BRL" });
   const inteiro = new Intl.NumberFormat(LINGUA, { maximumFractionDigits: 0 });
+  const umaCasa = new Intl.NumberFormat(LINGUA, { maximumFractionDigits: 1 });
   const pct = (v) => new Intl.NumberFormat(LINGUA, { style: "percent", maximumFractionDigits: 1 }).format(v);
-  const mil = (v) => inteiro.format(v / 1000) + tx(" mil", "k");
+  const pct0 = (v) => new Intl.NumberFormat(LINGUA, { style: "percent" }).format(v);
+  const mil = (v) => (v % 1000 ? umaCasa : inteiro).format(v / 1000) + tx(" mil", "k");
   const soma = (l) => l.reduce((a, b) => a + b, 0);
   const comparar = (agora, antes) => {
     const v = agora / antes - 1;
@@ -40,8 +53,8 @@
   };
   const receita = (ano, mes, loja, cat) => {
     const c = CATEGORIAS[cat];
-    const estacao = 1 + 0.12 * Math.cos(((mes - c.pico) / 12) * 2 * Math.PI);
-    return c.base * LOJAS[loja].peso * estacao * (ano ? 1 + c.alta : 1) * variacao(ano, mes, loja, cat);
+    const estacao = 1 + 0.26 * Math.cos(((mes - c.pico) / 12) * 2 * Math.PI);
+    return c.base * LOJAS[loja].peso * estacao * (ano ? (1 + c.alta) * LOJAS[loja].ritmo : 1) * variacao(ano, mes, loja, cat);
   };
 
   const criar = (tag, texto, classe) => {
@@ -75,7 +88,7 @@
     if (!L || !serie.length) return;
     const m = { e: 62, d: 12, t: 14, b: 30 };
     const maximo = Math.max(...serie.flatMap((p) => [p.agora, p.antes]));
-    const passo = [25000, 50000, 100000, 200000].find((p) => maximo / p <= 5) || 200000;
+    const passo = [1000, 2500, 5000, 10000, 25000, 50000, 100000, 200000].find((p) => maximo / p <= 5) || 200000;
     const topo = Math.ceil(maximo / passo) * passo;
     const x = (i) => m.e + (i * (L - m.e - m.d)) / (serie.length - 1);
     const y = (v) => A - m.b - (v / topo) * (A - m.t - m.b);
@@ -132,56 +145,117 @@
     });
   }
 
+  const situacao = (v) => (v >= 1 ? ["ok", tx("● Meta batida", "● Target met")] : v >= 0.95 ? ["baixo", tx("◆ Quase lá", "◆ Almost there")] : ["critico", tx("▲ Abaixo", "▲ Below")]);
+
+  // barras com o traço da meta; todas usam a mesma escala, de 0 a 125%
+  const alvos = (id, itens) => $(id).replaceChildren(...itens.map((p) => {
+    const d = criar("div", null, "alvo"), t = criar("span"), v = p.agora / p.meta, [c, s] = situacao(v);
+    t.append(criar("strong", p.nome), criar("span", s, `est est-${c}`), criar("b", pct0(v)));
+    const trilho = criar("div", null, "meta"), i = criar("i");
+    i.style.width = Math.min(100, v * 80) + "%";
+    trilho.append(i, criar("b"));
+    d.append(t, trilho, criar("span", `${real.format(p.agora)} ${tx("de", "of")} ${real.format(p.meta)}${p.extra ? `, ${p.extra}` : ""}`, "menor"));
+    return d;
+  }));
+
+  let planilha = [];
+
   function atualizar() {
     const [ini, fim] = $("periodo").value.split("-").map(Number);
     const lojas = $("loja").value === "todas" ? [0, 1, 2] : [Number($("loja").value)];
-    const cats = CATEGORIAS.map((c, k) => k);
-    const total = (ano, mes, loja, cs = cats) => soma(cs.map((k) => receita(ano, mes, loja, k)));
+    const cat = $("categoria").value;
+    const cats = cat === "todas" ? CATEGORIAS.map((_, k) => k) : [Number(cat)];
     const meses = MESES.map((_, i) => i).slice(ini, fim);
+    const total = (ano, ms, ls, cs) => soma(ms.map((m) => soma(ls.map((l) => soma(cs.map((k) => receita(ano, m, l, k)))))));
+    const metaDe = (l) => total(0, meses, [l], cats) * LOJAS[l].meta;
+    $("limpar").hidden = $("periodo").value === "0-12" && $("loja").value === "todas" && cat === "todas";
 
-    serie = meses.map((i) => ({ mes: MESES[i], agora: soma(lojas.map((l) => total(1, i, l))), antes: soma(lojas.map((l) => total(0, i, l))) }));
-    const agora = soma(serie.map((p) => p.agora)), antes = soma(serie.map((p) => p.antes));
-    const vendas = (ano) => soma(lojas.map((l) => soma(meses.map((i) => total(ano, i, l))) / (LOJAS[l].ticket * (ano ? 1.03 : 1))));
+    // destaque
+    serie = meses.map((i) => ({ mes: MESES[i], agora: total(1, [i], lojas, cats), antes: total(0, [i], lojas, cats) }));
+    const agora = soma(serie.map((p) => p.agora)), antes = soma(serie.map((p) => p.antes)), meta = soma(lojas.map(metaDe));
+    const vendas = (ano) => soma(lojas.map((l) => total(ano, meses, [l], cats) / (LOJAS[l].ticket * (ano ? 1.03 : 1))));
     const v1 = vendas(1), v0 = vendas(0);
     $("n-receita").textContent = real.format(agora);
     $("n-receita-v").textContent = comparar(agora, antes);
+    $("meta-barra").style.width = Math.min(100, (agora / meta) * 80) + "%";
+    $("n-meta").textContent = tx(`${pct(agora / meta)} da meta de ${real.format(meta)}`, `${pct(agora / meta)} of the ${real.format(meta)} target`);
     $("n-vendas").textContent = inteiro.format(v1);
     $("n-vendas-v").textContent = comparar(v1, v0);
     $("n-ticket").textContent = realExato.format(agora / v1);
     $("n-ticket-v").textContent = comparar(agora / v1, antes / v0);
 
-    const porCat = CATEGORIAS.map((c, k) => {
-      const t = (ano) => soma(meses.map((i) => soma(lojas.map((l) => receita(ano, i, l, k)))));
-      return { nome: c.nome, agora: t(1), antes: t(0) };
-    }).sort((a, b) => b.agora - a.agora);
-    const cresceu = [...porCat].sort((a, b) => b.agora / b.antes - a.agora / a.antes)[0];
-    $("resumo").textContent = `${cresceu.nome} ${tx("foi a categoria que mais cresceu", "was the fastest-growing category")}: ${comparar(cresceu.agora, cresceu.antes)}.`;
-
+    // categorias: sempre todas, para poder trocar o filtro na própria barra
+    const porCat = CATEGORIAS.map((c, k) => ({ nome: c.nome, k: String(k), agora: total(1, meses, lojas, [k]), antes: total(0, meses, lojas, [k]) })).sort((a, b) => b.agora - a.agora);
+    const foco = document.activeElement && document.activeElement.dataset.k;
     $("barras").replaceChildren(...porCat.map((c) => {
-      const d = criar("div", null, "barra"), t = criar("span"), b = criar("i");
+      const d = criar("button", null, "barra"), t = criar("span"), b = criar("i");
+      d.type = "button";
+      d.dataset.k = c.k;
+      d.setAttribute("aria-pressed", cat === c.k);
+      if (cat !== "todas" && cat !== c.k) d.classList.add("fora");
       t.append(criar("span", c.nome), criar("b", real.format(c.agora)));
       b.style.width = (c.agora / porCat[0].agora) * 100 + "%";
-      d.title = `${c.nome}: ${comparar(c.agora, c.antes)}`;
-      d.append(t, b);
+      d.append(t, b, criar("small", comparar(c.agora, c.antes)));
+      d.addEventListener("click", () => { $("categoria").value = cat === c.k ? "todas" : c.k; atualizar(); });
       return d;
     }));
+    if (foco) document.querySelector(`#barras [data-k="${foco}"]`).focus();
+
+    // lojas e equipe
+    const porLoja = LOJAS.map((l, i) => ({ nome: l.nome, agora: total(1, meses, [i], cats), meta: metaDe(i), i })).filter((l) => lojas.includes(l.i));
+    alvos("lojas", porLoja);
+    const pessoas = EQUIPE.map((p, i) => {
+      const l = porLoja.find((x) => x.i === p.loja);
+      if (!l) return null;
+      const colegas = EQUIPE.filter((x) => x.loja === p.loja);
+      const peso = (x) => x.parte * soma(meses.map((m) => variacao(9, m, x.loja, x.nome.length + x.parte * 10)));
+      return { nome: p.nome, extra: l.nome, agora: (l.agora * peso(p)) / soma(colegas.map(peso)), meta: l.meta * p.meta };
+    }).filter(Boolean).sort((a, b) => b.agora / b.meta - a.agora / a.meta);
+    alvos("equipe", pessoas);
+
+    // estoque
+    const estoque = PRODUTOS.filter((p) => cats.includes(p.cat)).map((p) => {
+      const q = soma(lojas.map((l) => p.estoque[l])), d = soma(lojas.map((l) => p.dia[l]));
+      return { nome: p.nome, q, d, dias: Math.floor(q / d), comprar: Math.max(0, d * 30 - q) };
+    }).sort((a, b) => a.dias - b.dias);
+    tabela("t-estoque", tx("Produto|Em estoque|Vendas por dia|Dura|Comprar|Situação", "Product|In stock|Sales per day|Lasts|Buy|Status").split("|"), estoque.map((p) => {
+      const [c, t] = p.dias < 5 ? ["critico", tx("▲ Repor já", "▲ Restock now")] : p.dias < 10 ? ["baixo", tx("◆ Repor em breve", "◆ Restock soon")] : ["ok", tx("● Em dia", "● Good")];
+      return [p.nome, inteiro.format(p.q), inteiro.format(p.d), `${p.dias} ${tx("dias", "days")}`, p.comprar ? inteiro.format(p.comprar) : tx("Nada", "None"), criar("span", t, `est est-${c}`)];
+    }));
+
+    // leitura em frases, calculada com os mesmos números
+    const frases = [], cresceu = [...porCat].sort((a, b) => b.agora / b.antes - a.agora / a.antes)[0];
+    if (cat === "todas") frases.push([cresceu.nome, `${tx("foi a categoria que mais cresceu", "was the fastest-growing category")}: ${comparar(cresceu.agora, cresceu.antes)}.`]);
+    const melhor = [...serie].sort((a, b) => b.agora - a.agora)[0];
+    frases.push([MESES_INTEIROS[MESES.indexOf(melhor.mes)], `${tx("teve a maior receita do período", "had the highest revenue of the period")}: ${real.format(melhor.agora)}.`]);
+    const atras = [...porLoja].sort((a, b) => a.agora / a.meta - b.agora / b.meta)[0];
+    if (atras.agora < atras.meta) frases.push([atras.nome, tx(`ficou ${real.format(atras.meta - atras.agora)} abaixo da meta.`, `was ${real.format(atras.meta - atras.agora)} short of its target.`)]);
+    else frases.push([atras.nome, tx("bateu a meta.", "met its target.")]);
+    if (estoque[0].dias < 10) frases.push([estoque[0].nome, tx(`acaba em ${estoque[0].dias} dias. Compre ${estoque[0].comprar} unidades para ter um mês de estoque.`, `runs out in ${estoque[0].dias} days. Buy ${estoque[0].comprar} units to have one month of stock.`)]);
+    $("leitura").replaceChildren(...frases.map(([a, b]) => { const li = criar("li"); li.append(criar("strong", a), ` ${b}`); return li; }));
+
     const linhas = (l, k) => l.map((p) => [p[k], real.format(p.agora), real.format(p.antes), (p.agora >= p.antes ? "+" : "−") + pct(Math.abs(p.agora / p.antes - 1))]);
     tabela("t-linha", [tx("Mês", "Month"), "2026", "2025", tx("Variação", "Change")], linhas(serie, "mes"));
     tabela("t-barras", [tx("Categoria", "Category"), "2026", "2025", tx("Variação", "Change")], linhas(porCat, "nome"));
 
-    const estoque = PRODUTOS.map((p) => {
-      const q = soma(lojas.map((l) => p.estoque[l])), d = soma(lojas.map((l) => p.dia[l]));
-      return { nome: p.nome, q, d, dias: Math.floor(q / d) };
-    }).sort((a, b) => a.dias - b.dias);
-    tabela("t-estoque", tx("Produto|Em estoque|Vendas por dia|Dura|Situação", "Product|In stock|Sales per day|Lasts|Status").split("|"), estoque.map((p) => {
-      const [c, t] = p.dias < 5 ? ["critico", tx("▲ Repor já", "▲ Restock now")] : p.dias < 10 ? ["baixo", tx("◆ Repor em breve", "◆ Restock soon")] : ["ok", tx("● Em dia", "● Good")];
-      return [p.nome, inteiro.format(p.q), inteiro.format(p.d), `${p.dias} ${tx("dias", "days")}`, criar("span", t, `est est-${c}`)];
-    }));
+    planilha = [tx("Mês|Loja|Categoria|Receita 2026|Receita 2025", "Month|Store|Category|Revenue 2026|Revenue 2025").split("|")];
+    meses.forEach((m) => lojas.forEach((l) => cats.forEach((k) => planilha.push([MESES[m], LOJAS[l].nome, CATEGORIAS[k].nome, receita(1, m, l, k), receita(0, m, l, k)]))));
     desenharLinha();
   }
 
+  CATEGORIAS.forEach((c, k) => $("categoria").append(new Option(c.nome, k)));
   $("filtros").addEventListener("change", atualizar);
   $("filtros").addEventListener("submit", (e) => e.preventDefault());
+  $("limpar").addEventListener("click", () => { $("filtros").reset(); atualizar(); $("periodo").focus(); });
+  $("baixar").addEventListener("click", () => {
+    const num = (v) => (typeof v === "number" ? v.toFixed(2).replace(".", tx(",", ".")) : v);
+    const csv = "\uFEFF" + planilha.map((l) => l.map(num).join(tx(";", ","))).join("\r\n");
+    const a = criar("a");
+    a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
+    a.download = tx("vendas-ficticias.csv", "made-up-sales.csv");
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  });
   let largura = 0;
   new ResizeObserver(([e]) => {
     if (Math.abs(e.contentRect.width - largura) > 1) { largura = e.contentRect.width; desenharLinha(); }

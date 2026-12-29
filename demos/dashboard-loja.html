@@ -56,13 +56,27 @@
       <form class="filtros" id="filtros">
         <label>Período <select id="periodo"><option value="0-12">Ano de 2026</option><option value="0-6">1º semestre de 2026</option><option value="6-12">2º semestre de 2026</option></select></label>
         <label>Loja <select id="loja"><option value="todas">Todas as lojas</option><option value="0">Centro</option><option value="1">Jardim</option><option value="2">Estação</option></select></label>
+        <label>Categoria <select id="categoria"><option value="todas">Todas as categorias</option></select></label>
+        <button type="button" class="limpar" id="limpar" hidden>Limpar filtros</button>
+        <button type="button" class="baixar" id="baixar">Baixar planilha</button>
       </form>
-      <p class="resumo" id="resumo" aria-live="polite"></p>
-      <dl class="numeros">
-        <div><dt>Receita</dt><dd id="n-receita"></dd><dd class="menor" id="n-receita-v"></dd></div>
-        <div><dt>Vendas</dt><dd id="n-vendas"></dd><dd class="menor" id="n-vendas-v"></dd></div>
-        <div><dt>Valor médio por venda</dt><dd id="n-ticket"></dd><dd class="menor" id="n-ticket-v"></dd></div>
-      </dl>
+      <div class="destaque">
+        <div>
+          <h2>Receita</h2>
+          <p class="valor" id="n-receita"></p>
+          <p id="n-receita-v"></p>
+          <div class="meta" aria-hidden="true"><i id="meta-barra"></i><b></b></div>
+          <p id="n-meta"></p>
+        </div>
+        <dl>
+          <div><dt>Vendas</dt><dd class="valor" id="n-vendas"></dd><dd id="n-vendas-v"></dd></div>
+          <div><dt>Valor médio por venda</dt><dd class="valor" id="n-ticket"></dd><dd id="n-ticket-v"></dd></div>
+        </dl>
+      </div>
+      <section class="leitura" aria-labelledby="g0">
+        <h2 id="g0">O que os números mostram</h2>
+        <ul id="leitura" aria-live="polite"></ul>
+      </section>
       <div class="graficos">
         <section aria-labelledby="g1">
           <h2 id="g1">Receita por mês</h2>
@@ -72,13 +86,26 @@
         </section>
         <section aria-labelledby="g2">
           <h2 id="g2">Receita por categoria</h2>
+          <p class="menor">Escolha uma barra para filtrar a página.</p>
           <div class="barras" id="barras"></div>
           <details><summary>Ver em tabela</summary><div class="rolar"><table id="t-barras"></table></div></details>
         </section>
       </div>
+      <div class="graficos iguais">
+        <section aria-labelledby="g4">
+          <h2 id="g4">Lojas e suas metas</h2>
+          <p class="menor">O traço marca 100% da meta.</p>
+          <div class="alvos" id="lojas"></div>
+        </section>
+        <section aria-labelledby="g5">
+          <h2 id="g5">Equipe de vendas</h2>
+          <p class="menor">Quanto da meta cada pessoa atingiu.</p>
+          <div class="alvos" id="equipe"></div>
+        </section>
+      </div>
       <section aria-labelledby="g3">
         <h2 id="g3">Estoque que pede atenção</h2>
-        <p class="menor">Quantos dias o estoque dura no ritmo atual de vendas. Não muda com o período.</p>
+        <p class="menor">Quanto tempo o estoque dura no ritmo atual e quanto comprar para ter 30 dias. Não muda com o período.</p>
         <div class="rolar"><table id="t-estoque"></table></div>
       </section>
       <p class="voltar"><a href="../index.html#demonstracoes">Voltar para as demonstrações</a></p>

@@ -96,11 +96,6 @@ p { margin: 0; max-width: 65ch; text-wrap: pretty; }
 .tela img { width: 100%; border: 1px solid var(--linha); border-radius: 8px; background: #fff; }
 .tela figcaption { margin-top: .6rem; font-size: .9rem; color: var(--suave); }
 
-/* Lista de projetos e demonstrações */
-.lista { margin: 2.5rem 0 0; padding: 0; list-style: none; }
-.lista li { display: grid; grid-template-columns: 16rem 1fr auto; gap: .5rem 2rem; align-items: start; padding-block: 1.75rem; border-top: 2px solid var(--tinta); }
-.lista h3 { font-size: 1.5rem; }
-.lista a { font-weight: 650; }
 .cor-track { --cor: var(--track); }
 .cor-paam { --cor: var(--paam); }
 .cor-bigode { --cor: var(--bigode); }
@@ -177,7 +172,6 @@ p { margin: 0; max-width: 65ch; text-wrap: pretty; }
   .aberta { height: 3.8rem; }
   .servicos, .perguntas > section, .galeria { grid-template-columns: 1fr; }
   .etapas { grid-template-columns: 1fr 1fr; }
-  .lista li { grid-template-columns: 1fr; }
   .fluxo { grid-auto-flow: row; }
   .fluxo li + li::before { right: auto; left: 1.5rem; top: -1.6rem; transform: rotate(135deg); }
 }

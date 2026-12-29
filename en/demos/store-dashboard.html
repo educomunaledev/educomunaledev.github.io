@@ -55,14 +55,28 @@
       <noscript><p>This dashboard needs JavaScript to show the charts.</p></noscript>
       <form class="filtros" id="filtros">
         <label>Period <select id="periodo"><option value="0-12">Full year 2026</option><option value="0-6">First half of 2026</option><option value="6-12">Second half of 2026</option></select></label>
-        <label>Store <select id="loja"><option value="todas">All stores</option><option value="0">Downtown</option><option value="1">Garden</option><option value="2">Station</option></select></label>
+        <label>Store <select id="loja"><option value="todas">All stores</option><option value="0">Centro</option><option value="1">Jardim</option><option value="2">Estação</option></select></label>
+        <label>Category <select id="categoria"><option value="todas">All categories</option></select></label>
+        <button type="button" class="limpar" id="limpar" hidden>Clear filters</button>
+        <button type="button" class="baixar" id="baixar">Download spreadsheet</button>
       </form>
-      <p class="resumo" id="resumo" aria-live="polite"></p>
-      <dl class="numeros">
-        <div><dt>Revenue</dt><dd id="n-receita"></dd><dd class="menor" id="n-receita-v"></dd></div>
-        <div><dt>Sales</dt><dd id="n-vendas"></dd><dd class="menor" id="n-vendas-v"></dd></div>
-        <div><dt>Average sale</dt><dd id="n-ticket"></dd><dd class="menor" id="n-ticket-v"></dd></div>
-      </dl>
+      <div class="destaque">
+        <div>
+          <h2>Revenue</h2>
+          <p class="valor" id="n-receita"></p>
+          <p id="n-receita-v"></p>
+          <div class="meta" aria-hidden="true"><i id="meta-barra"></i><b></b></div>
+          <p id="n-meta"></p>
+        </div>
+        <dl>
+          <div><dt>Sales</dt><dd class="valor" id="n-vendas"></dd><dd id="n-vendas-v"></dd></div>
+          <div><dt>Average sale value</dt><dd class="valor" id="n-ticket"></dd><dd id="n-ticket-v"></dd></div>
+        </dl>
+      </div>
+      <section class="leitura" aria-labelledby="g0">
+        <h2 id="g0">What the numbers show</h2>
+        <ul id="leitura" aria-live="polite"></ul>
+      </section>
       <div class="graficos">
         <section aria-labelledby="g1">
           <h2 id="g1">Revenue by month</h2>
@@ -72,13 +86,26 @@
         </section>
         <section aria-labelledby="g2">
           <h2 id="g2">Revenue by category</h2>
+          <p class="menor">Pick a bar to filter the page.</p>
           <div class="barras" id="barras"></div>
           <details><summary>View as table</summary><div class="rolar"><table id="t-barras"></table></div></details>
         </section>
       </div>
+      <div class="graficos iguais">
+        <section aria-labelledby="g4">
+          <h2 id="g4">Stores and their targets</h2>
+          <p class="menor">The line marks 100% of the target.</p>
+          <div class="alvos" id="lojas"></div>
+        </section>
+        <section aria-labelledby="g5">
+          <h2 id="g5">Sales team</h2>
+          <p class="menor">How much of the target each person reached.</p>
+          <div class="alvos" id="equipe"></div>
+        </section>
+      </div>
       <section aria-labelledby="g3">
         <h2 id="g3">Stock that needs attention</h2>
-        <p class="menor">How many days the stock will last at the current sales pace. It does not change with the period.</p>
+        <p class="menor">How long the stock lasts at the current pace and how much to buy for 30 days. It does not change with the period.</p>
         <div class="rolar"><table id="t-estoque"></table></div>
       </section>
       <p class="voltar"><a href="../index.html#demonstracoes">Back to the demos</a></p>
