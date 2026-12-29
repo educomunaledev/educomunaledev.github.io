@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bigode, projeto de Eduardo Comunale</title>
+  <meta name="description" content="Controle do dinheiro dia por dia, com o saldo previsto para os próximos 12 meses.">
+  <meta name="author" content="Eduardo Comunale">
+  <meta name="theme-color" content="#ffc4d9">
+  <meta property="og:title" content="Bigode, projeto de Eduardo Comunale">
+  <meta property="og:description" content="Controle do dinheiro dia por dia, com o saldo previsto para os próximos 12 meses.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:url" content="https://educomunaledev.github.io/projetos/bigode.html">
+  <meta property="og:image" content="https://educomunaledev.github.io/assets/img/capa-pt.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Página inicial de Eduardo Comunale, com cinco pastas coloridas">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://educomunaledev.github.io/projetos/bigode.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://educomunaledev.github.io/projetos/bigode.html">
+  <link rel="alternate" hreflang="en" href="https://educomunaledev.github.io/en/projects/bigode.html">
+  <link rel="alternate" hreflang="x-default" href="https://educomunaledev.github.io/projetos/bigode.html">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="cabeca">
+    <p class="nome"><a href="../index.html">Eduardo Comunale</a></p>
+    <p>Analista de dados. Crio sites, sistemas e soluções de dados.</p>
+    <a class="idioma" href="../en/projects/bigode.html" lang="en" hreflang="en">English</a>
+  </header>
+  <nav class="gaveta aberta" aria-label="Pastas">
+    <a class="pasta p1 cor-bigode" href="../index.html#projetos" aria-current="true"><span class="aba">Projetos</span></a>
+    <a class="pasta p2" href="../index.html#sobre"><span class="aba">Quem sou</span></a>
+    <a class="pasta p3" href="../index.html#ferramentas"><span class="aba">Ferramentas</span></a>
+    <a class="pasta p4" href="../index.html#servicos"><span class="aba">Serviços</span></a>
+    <a class="pasta p5" href="../index.html#contato"><span class="aba">Contato</span></a>
+  </nav>
+  <main id="conteudo">
+    <div class="pasta-aberta cor-bigode">
+    <section class="capa">
+      <div class="faixa">
+        <h1>Bigode</h1>
+        <p>Controle do dinheiro dia por dia, com o saldo previsto para os próximos 12 meses.</p>
+        <span class="selo">Em desenvolvimento</span>
+
+      </div>
+    </section>
+    <div class="faixa perguntas">
+      <section>
+        <h2>Que problema resolve?</h2>
+        <div>
+          <p>O saldo do banco mostra o dinheiro de hoje, mas não avisa que a fatura, o aluguel e a parcela vão cair na mesma semana.</p>
+          <p>Planilhas resolvem parte disso, desde que alguém lance tudo na data certa, todo mês.</p>
+        </div>
+      </section>
+      <section>
+        <h2>Como funciona?</h2>
+        <div>
+          <ul>
+            <li><strong>Saldo de cada dia.</strong> Salário, contas, parcelas e faturas entram sozinhos na data certa.</li>
+            <li><strong>Cartão sem surpresa.</strong> A compra vai para a fatura certa, conforme o dia de fechamento.</li>
+            <li><strong>Quanto posso gastar.</strong> Mostra o valor livre hoje sem faltar mais adiante.</li>
+            <li><strong>Simulações.</strong> Veja o que muda antes de comprar, viajar ou antecipar parcelas.</li>
+            <li><strong>Importação.</strong> Lê planilhas e extratos e deixa conferir tudo antes de gravar.</li>
+          </ul>
+        </div>
+      </section>
+      <section class="larga">
+        <h2>Como ele é por dentro?</h2>
+        <div>
+          <div class="galeria">
+            <figure class="tela grande"><img src="../assets/img/bigode-visao.webp" srcset="../assets/img/bigode-visao-800.webp 800w, ../assets/img/bigode-visao.webp 1280w" sizes="(max-width: 56rem) 92vw, 70rem" width="1280" height="771" alt="Visão geral do Bigode com saldo de hoje, valor livre para gastar, calculadora e os próximos sete dias" loading="lazy"><figcaption>Visão geral com valores inventados e a calculadora aberta.</figcaption></figure>
+          </div>
+        </div>
+      </section>
+      <section>
+        <h2>Como protege os dados?</h2>
+        <div>
+          <p>Os dados ficam no computador, em um banco criptografado com a senha da pessoa. Não existe conta nem servidor do Bigode.</p>
+          <p>A sincronização com o celular é opcional e usa o Dropbox da própria pessoa. O arquivo é criptografado antes de sair do aparelho.</p>
+        </div>
+      </section>
+      <section>
+        <h2>Qual foi o meu papel?</h2>
+        <div>
+          <p>Criei e desenvolvo o Bigode: as regras financeiras, as telas, o programa e os testes automatizados. O ponto de partida foi uma planilha de controle, usada como referência para conferir os cálculos.</p>
+        </div>
+      </section>
+      <section>
+        <h2>Com o que foi feito?</h2>
+        <div>
+          <ul>
+            <li>Python e FastAPI</li>
+            <li>SQLite criptografado com SQLCipher</li>
+            <li>HTML, CSS e JavaScript puro</li>
+            <li>Pyodide, que roda os mesmos cálculos em Python no celular</li>
+            <li>pytest nos testes automatizados</li>
+          </ul>
+        </div>
+      </section>
+      <section>
+        <h2>O que ainda falta?</h2>
+        <div>
+          <p>O Bigode ainda não tem link público nem download aberto. A versão para celular funciona, mas a instalação ainda depende do computador.</p>
+        </div>
+      </section>
+    </div>
+    </div>
+
+    <a class="proximo cor-paam" href="paam.html"><span>Próximo projeto</span><strong>PAAM</strong></a>
+    <section class="secao contato" id="contato" aria-labelledby="t-contato">
+      <div class="faixa">
+        <h2 id="t-contato">Vamos conversar?</h2>
+        <p>Uma mensagem curta já basta: o que você quer resolver, para quem é e se existe um prazo.</p>
+        <div class="acoes">
+          <a class="botao" href="https://www.linkedin.com/in/eduardo-comunale-3454b9199/">Falar comigo no LinkedIn</a>
+          <a class="botao botao-claro" href="https://www.workana.com/freelancer/3c12505cf82c3c7f54719d3dfa0794f3">Ver perfil na Workana</a>
+          <a class="botao botao-claro" href="https://github.com/educomunaledev">Ver meu GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="rodape">
+    <div class="faixa">
+      <span>Criado e desenvolvido por Eduardo Comunale, 2026</span>
+      <a href="../assets/fonts/ONEST-OFL.txt">Licença da fonte Onest</a>
+    </div>
+  </footer>
+</body>
+</html>

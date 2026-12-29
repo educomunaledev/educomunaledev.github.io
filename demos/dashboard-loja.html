@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard de loja (projeto fictício), por Eduardo Comunale</title>
+  <meta name="description" content="Demonstração de dashboard para uma rede de lojas fictícia, com receita, categorias e estoque.">
+  <meta name="author" content="Eduardo Comunale">
+  <meta name="theme-color" content="#ffc4d9">
+  <meta property="og:title" content="Dashboard de loja (projeto fictício), por Eduardo Comunale">
+  <meta property="og:description" content="Demonstração de dashboard para uma rede de lojas fictícia, com receita, categorias e estoque.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:url" content="https://educomunaledev.github.io/demos/dashboard-loja.html">
+  <meta property="og:image" content="https://educomunaledev.github.io/assets/img/capa-pt.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Página inicial de Eduardo Comunale, com cinco pastas coloridas">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://educomunaledev.github.io/demos/dashboard-loja.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://educomunaledev.github.io/demos/dashboard-loja.html">
+  <link rel="alternate" hreflang="en" href="https://educomunaledev.github.io/en/demos/store-dashboard.html">
+  <link rel="alternate" hreflang="x-default" href="https://educomunaledev.github.io/demos/dashboard-loja.html">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/dashboard.css">
+  <script src="../assets/js/dashboard.js" defer></script>
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="cabeca">
+    <p class="nome"><a href="../index.html">Eduardo Comunale</a></p>
+    <p>Analista de dados. Crio sites, sistemas e soluções de dados.</p>
+    <a class="idioma" href="../en/demos/store-dashboard.html" lang="en" hreflang="en">English</a>
+  </header>
+  <nav class="gaveta aberta" aria-label="Pastas">
+    <a class="pasta p1" href="../index.html#projetos"><span class="aba">Projetos</span></a>
+    <a class="pasta p2" href="../index.html#sobre"><span class="aba">Quem sou</span></a>
+    <a class="pasta p3" href="../index.html#ferramentas"><span class="aba">Ferramentas</span></a>
+    <a class="pasta p4 cor-servicos" href="../index.html#servicos" aria-current="true"><span class="aba">Serviços</span></a>
+    <a class="pasta p5" href="../index.html#contato"><span class="aba">Contato</span></a>
+  </nav>
+  <main id="conteudo">
+    <div class="pasta-aberta cor-servicos">
+    <section class="painel-topo">
+      <div class="faixa">
+        <span class="selo selo-ficticio">Projeto fictício</span>
+        <h1>Casa Exemplo</h1>
+        <p>A empresa, as lojas e todos os números desta página são inventados.</p>
+      </div>
+    </section>
+    <section class="faixa painel" aria-label="Dashboard">
+      <noscript><p>Este dashboard precisa de JavaScript para mostrar os gráficos.</p></noscript>
+      <form class="filtros" id="filtros">
+        <label>Período <select id="periodo"><option value="0-12">Ano de 2026</option><option value="0-6">1º semestre de 2026</option><option value="6-12">2º semestre de 2026</option></select></label>
+        <label>Loja <select id="loja"><option value="todas">Todas as lojas</option><option value="0">Centro</option><option value="1">Jardim</option><option value="2">Estação</option></select></label>
+      </form>
+      <p class="resumo" id="resumo" aria-live="polite"></p>
+      <dl class="numeros">
+        <div><dt>Receita</dt><dd id="n-receita"></dd><dd class="menor" id="n-receita-v"></dd></div>
+        <div><dt>Vendas</dt><dd id="n-vendas"></dd><dd class="menor" id="n-vendas-v"></dd></div>
+        <div><dt>Valor médio por venda</dt><dd id="n-ticket"></dd><dd class="menor" id="n-ticket-v"></dd></div>
+      </dl>
+      <div class="graficos">
+        <section aria-labelledby="g1">
+          <h2 id="g1">Receita por mês</h2>
+          <p class="chaves"><span class="ch-atual">2026</span><span class="ch-antes">2025</span></p>
+          <div class="grafico" id="linha"></div>
+          <details><summary>Ver em tabela</summary><div class="rolar"><table id="t-linha"></table></div></details>
+        </section>
+        <section aria-labelledby="g2">
+          <h2 id="g2">Receita por categoria</h2>
+          <div class="barras" id="barras"></div>
+          <details><summary>Ver em tabela</summary><div class="rolar"><table id="t-barras"></table></div></details>
+        </section>
+      </div>
+      <section aria-labelledby="g3">
+        <h2 id="g3">Estoque que pede atenção</h2>
+        <p class="menor">Quantos dias o estoque dura no ritmo atual de vendas. Não muda com o período.</p>
+        <div class="rolar"><table id="t-estoque"></table></div>
+      </section>
+      <p class="voltar"><a href="../index.html#demonstracoes">Voltar para as demonstrações</a></p>
+    </section>
+    </div>
+
+    <section class="secao contato" id="contato" aria-labelledby="t-contato">
+      <div class="faixa">
+        <h2 id="t-contato">Vamos conversar?</h2>
+        <p>Uma mensagem curta já basta: o que você quer resolver, para quem é e se existe um prazo.</p>
+        <div class="acoes">
+          <a class="botao" href="https://www.linkedin.com/in/eduardo-comunale-3454b9199/">Falar comigo no LinkedIn</a>
+          <a class="botao botao-claro" href="https://www.workana.com/freelancer/3c12505cf82c3c7f54719d3dfa0794f3">Ver perfil na Workana</a>
+          <a class="botao botao-claro" href="https://github.com/educomunaledev">Ver meu GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="rodape">
+    <div class="faixa">
+      <span>Criado e desenvolvido por Eduardo Comunale, 2026</span>
+      <a href="../assets/fonts/ONEST-OFL.txt">Licença da fonte Onest</a>
+    </div>
+  </footer>
+</body>
+</html>

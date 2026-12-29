@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PAAM, a project by Eduardo Comunale</title>
+  <meta name="description" content="A portal that turns readings from a motion-sensing watch into charts of physical activity during pregnancy.">
+  <meta name="author" content="Eduardo Comunale">
+  <meta name="theme-color" content="#ffc4d9">
+  <meta property="og:title" content="PAAM, a project by Eduardo Comunale">
+  <meta property="og:description" content="A portal that turns readings from a motion-sensing watch into charts of physical activity during pregnancy.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:url" content="https://educomunaledev.github.io/en/projects/paam.html">
+  <meta property="og:image" content="https://educomunaledev.github.io/assets/img/capa-en.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Eduardo Comunale home page, with five colored folders">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://educomunaledev.github.io/en/projects/paam.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://educomunaledev.github.io/projetos/paam.html">
+  <link rel="alternate" hreflang="en" href="https://educomunaledev.github.io/en/projects/paam.html">
+  <link rel="alternate" hreflang="x-default" href="https://educomunaledev.github.io/projetos/paam.html">
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../assets/fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Skip to content</a>
+  <header class="cabeca">
+    <p class="nome"><a href="../index.html">Eduardo Comunale</a></p>
+    <p>Data analyst. I build websites, custom software and data solutions.</p>
+    <a class="idioma" href="../../projetos/paam.html" lang="pt-BR" hreflang="pt-BR">Português</a>
+  </header>
+  <nav class="gaveta aberta" aria-label="Folders">
+    <a class="pasta p1 cor-paam" href="../index.html#projetos" aria-current="true"><span class="aba">Projects</span></a>
+    <a class="pasta p2" href="../index.html#sobre"><span class="aba">About me</span></a>
+    <a class="pasta p3" href="../index.html#ferramentas"><span class="aba">Tools</span></a>
+    <a class="pasta p4" href="../index.html#servicos"><span class="aba">Services</span></a>
+    <a class="pasta p5" href="../index.html#contato"><span class="aba">Contact</span></a>
+  </nav>
+  <main id="conteudo">
+    <div class="pasta-aberta cor-paam">
+    <section class="capa">
+      <div class="faixa">
+        <h1>PAAM</h1>
+        <p>A portal that turns readings from a motion-sensing watch into charts of physical activity during pregnancy.</p>
+        <span class="selo">My final degree project at the University of São Paulo, 2024 to 2025, approved with top marks</span>
+
+      </div>
+    </section>
+    <div class="faixa perguntas">
+      <section>
+        <h2>What problem does it solve?</h2>
+        <div>
+          <p>A watch with a sensor records a person's movement every minute. Within days, that becomes a file with thousands of rows that nobody can make sense of just by looking.</p>
+          <p>The research needed to turn those files into something that could be compared with the physical activity guidelines of the World Health Organization (WHO).</p>
+        </div>
+      </section>
+      <section class="larga">
+        <h2>How does it work?</h2>
+        <div>
+          <ol class="fluxo">
+            <li><strong>Upload</strong><span>You choose the sensor file in the portal</span></li>
+            <li><strong>Checking</strong><span>The program discards days with less than 20 hours of data</span></li>
+            <li><strong>Analysis</strong><span>It picks the five most active days</span></li>
+            <li><strong>Chart</strong><span>The result appears on screen and can be downloaded</span></li>
+          </ol>
+        </div>
+      </section>
+      <section class="larga">
+        <h2>What does it look like?</h2>
+        <div>
+          <div class="galeria">
+            <figure class="tela"><img src="../../assets/img/paam-tela.webp" srcset="../../assets/img/paam-tela-800.webp 800w, ../../assets/img/paam-tela.webp 1600w" sizes="(max-width: 56rem) 92vw, 34rem" width="1600" height="941" alt="Portal with the file upload field and the top of the generated chart, in Portuguese" loading="lazy"><figcaption>File upload and result on the same screen.</figcaption></figure>
+            <figure class="tela"><img src="../../assets/img/paam-grafico.webp" srcset="../../assets/img/paam-grafico-800.webp 800w, ../../assets/img/paam-grafico.webp 1600w" sizes="(max-width: 56rem) 92vw, 34rem" width="1600" height="941" alt="Charts of movement through the day, one per weekday, with a download button" loading="lazy"><figcaption>One chart per day, from early morning to night.</figcaption></figure>
+          </div>
+          <p class="legenda">The readings were made up for this page. No participant data appears here. The portal is in Portuguese.</p>
+        </div>
+      </section>
+      <section>
+        <h2>What does the analysis calculate?</h2>
+        <div>
+          <ul>
+            <li>Classifies each minute as sedentary, light, moderate or vigorous.</li>
+            <li>Counts moderate or vigorous activity only in blocks of 10 minutes or more.</li>
+            <li>Compares the total with the WHO targets, scaled to the number of days measured.</li>
+            <li>Repeats the calculation with three sets of criteria, to show how the choice changes the result.</li>
+          </ul>
+          <p>The portal produces the chart. These calculations run in separate programs used in the research.</p>
+        </div>
+      </section>
+      <section>
+        <h2>What was my role?</h2>
+        <div>
+          <p>I developed the analysis programs and the portal, and wrote the thesis.</p>
+          <p>The watch and the data collection came from earlier master's research by my co-advisor, who was also a technical partner on the project.</p>
+        </div>
+      </section>
+      <section>
+        <h2>What was it made with?</h2>
+        <div>
+          <ul>
+            <li>Python and Pandas to clean and analyze the data</li>
+            <li>Matplotlib for the charts</li>
+            <li>FastAPI on the server</li>
+            <li>HTML, CSS and JavaScript for the screens</li>
+            <li>Docker and GitLab for deployment</li>
+          </ul>
+        </div>
+      </section>
+      <section>
+        <h2>What are the limits?</h2>
+        <div>
+          <p>This is academic work, not a medical product. The intensity criteria were created for other devices and still need to be validated for the watch used here.</p>
+        </div>
+      </section>
+    </div>
+    </div>
+
+    <a class="proximo cor-rebobina" href="rebobina.html"><span>Next project</span><strong>Rebobina</strong></a>
+    <section class="secao contato" id="contato" aria-labelledby="t-contato">
+      <div class="faixa">
+        <h2 id="t-contato">Let's talk</h2>
+        <p>A short message is enough: what you want to solve, who it is for and whether there is a deadline.</p>
+        <div class="acoes">
+          <a class="botao" href="https://www.linkedin.com/in/eduardo-comunale-3454b9199/">Message me on LinkedIn</a>
+          <a class="botao botao-claro" href="https://www.workana.com/freelancer/3c12505cf82c3c7f54719d3dfa0794f3">See my Workana profile</a>
+          <a class="botao botao-claro" href="https://github.com/educomunaledev">See my GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="rodape">
+    <div class="faixa">
+      <span>Designed and built by Eduardo Comunale, 2026</span>
+      <a href="../../assets/fonts/ONEST-OFL.txt">Onest font license</a>
+    </div>
+  </footer>
+</body>
+</html>

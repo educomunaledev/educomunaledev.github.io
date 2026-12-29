@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rebobina, projeto de Eduardo Comunale</title>
+  <meta name="description" content="Aperte uma tecla e salve em vídeo os últimos minutos do jogo. O nome é provisório.">
+  <meta name="author" content="Eduardo Comunale">
+  <meta name="theme-color" content="#ffc4d9">
+  <meta property="og:title" content="Rebobina, projeto de Eduardo Comunale">
+  <meta property="og:description" content="Aperte uma tecla e salve em vídeo os últimos minutos do jogo. O nome é provisório.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:url" content="https://educomunaledev.github.io/projetos/rebobina.html">
+  <meta property="og:image" content="https://educomunaledev.github.io/assets/img/capa-pt.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Página inicial de Eduardo Comunale, com cinco pastas coloridas">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://educomunaledev.github.io/projetos/rebobina.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://educomunaledev.github.io/projetos/rebobina.html">
+  <link rel="alternate" hreflang="en" href="https://educomunaledev.github.io/en/projects/rebobina.html">
+  <link rel="alternate" hreflang="x-default" href="https://educomunaledev.github.io/projetos/rebobina.html">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="cabeca">
+    <p class="nome"><a href="../index.html">Eduardo Comunale</a></p>
+    <p>Analista de dados. Crio sites, sistemas e soluções de dados.</p>
+    <a class="idioma" href="../en/projects/rebobina.html" lang="en" hreflang="en">English</a>
+  </header>
+  <nav class="gaveta aberta" aria-label="Pastas">
+    <a class="pasta p1 cor-rebobina" href="../index.html#projetos" aria-current="true"><span class="aba">Projetos</span></a>
+    <a class="pasta p2" href="../index.html#sobre"><span class="aba">Quem sou</span></a>
+    <a class="pasta p3" href="../index.html#ferramentas"><span class="aba">Ferramentas</span></a>
+    <a class="pasta p4" href="../index.html#servicos"><span class="aba">Serviços</span></a>
+    <a class="pasta p5" href="../index.html#contato"><span class="aba">Contato</span></a>
+  </nav>
+  <main id="conteudo">
+    <div class="pasta-aberta cor-rebobina">
+    <section class="capa">
+      <div class="faixa">
+        <h1>Rebobina</h1>
+        <p>Aperte uma tecla e salve em vídeo os últimos minutos do jogo. O nome é provisório.</p>
+        <span class="selo">Em desenvolvimento</span>
+
+      </div>
+    </section>
+    <div class="faixa perguntas">
+      <section>
+        <h2>Que problema resolve?</h2>
+        <div>
+          <p>A melhor jogada acontece quando ninguém está gravando. Deixar a gravação ligada o tempo todo ocupa disco e pode pesar no jogo.</p>
+        </div>
+      </section>
+      <section>
+        <h2>Como funciona?</h2>
+        <div>
+          <p>O Rebobina fica ao lado do relógio do Windows. Quando um jogo liberado pela pessoa abre, ele guarda só o trecho mais recente. A tecla F8 transforma os últimos 2 minutos em um arquivo MP4.</p>
+        </div>
+      </section>
+      <section class="larga">
+        <h2>O que acontece por dentro?</h2>
+        <div>
+          <ol class="fluxo">
+            <li><strong>Captura</strong><span>Imagem da tela e som do computador</span></li>
+            <li><strong>Compressão</strong><span>Feita pela placa de vídeo, para aliviar o processador</span></li>
+            <li><strong>Trecho recente</strong><span>Guardado no disco e sempre renovado</span></li>
+            <li><strong>Clipe</strong><span>F8 copia o trecho para um MP4</span></li>
+          </ol>
+        </div>
+      </section>
+      <section>
+        <h2>Que decisões foram importantes?</h2>
+        <div>
+          <ul>
+            <li><strong>Peso mínimo.</strong> Programa único em C++, sem navegador embutido nem framework.</li>
+            <li><strong>Disco em vez de memória.</strong> O trecho recente fica em um arquivo temporário para não ocupar a RAM.</li>
+            <li><strong>Respeito às proteções dos jogos.</strong> O programa não acessa o processo do jogo e para de gravar quando encontra um título com anti-cheat da sua lista.</li>
+          </ul>
+        </div>
+      </section>
+      <section>
+        <h2>Qual foi o meu papel?</h2>
+        <div>
+          <p>O Rebobina é um projeto em dupla com <strong>Vinicius Reis</strong>. Cuido do conceito, dos requisitos, do desenvolvimento e dos testes no meu computador.</p>
+        </div>
+      </section>
+      <section>
+        <h2>Com o que foi feito?</h2>
+        <div>
+          <ul>
+            <li>C++ e Win32</li>
+            <li>Direct3D 11 e Desktop Duplication para capturar a tela</li>
+            <li>Media Foundation para comprimir o vídeo</li>
+            <li>WASAPI para capturar o som</li>
+          </ul>
+        </div>
+      </section>
+      <section>
+        <h2>O que ainda falta?</h2>
+        <div>
+          <p>A gravação da tela, a sincronia do som e as opções de qualidade foram testadas em um computador com placa NVIDIA. Faltam os testes dentro de jogos e em placas AMD e Intel.</p>
+          <p>Ainda não há download público nem imagens do programa.</p>
+        </div>
+      </section>
+    </div>
+    </div>
+
+    <a class="proximo cor-track" href="track.html"><span>Próximo projeto</span><strong>Track</strong></a>
+    <section class="secao contato" id="contato" aria-labelledby="t-contato">
+      <div class="faixa">
+        <h2 id="t-contato">Vamos conversar?</h2>
+        <p>Uma mensagem curta já basta: o que você quer resolver, para quem é e se existe um prazo.</p>
+        <div class="acoes">
+          <a class="botao" href="https://www.linkedin.com/in/eduardo-comunale-3454b9199/">Falar comigo no LinkedIn</a>
+          <a class="botao botao-claro" href="https://www.workana.com/freelancer/3c12505cf82c3c7f54719d3dfa0794f3">Ver perfil na Workana</a>
+          <a class="botao botao-claro" href="https://github.com/educomunaledev">Ver meu GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="rodape">
+    <div class="faixa">
+      <span>Criado e desenvolvido por Eduardo Comunale, 2026</span>
+      <a href="../assets/fonts/ONEST-OFL.txt">Licença da fonte Onest</a>
+    </div>
+  </footer>
+</body>
+</html>

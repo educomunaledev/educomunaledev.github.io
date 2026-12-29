@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atlas, a project by Eduardo Comunale</title>
+  <meta name="description" content="A personal assistant that answers from your own notes and runs on your own computer.">
+  <meta name="author" content="Eduardo Comunale">
+  <meta name="theme-color" content="#ffc4d9">
+  <meta property="og:title" content="Atlas, a project by Eduardo Comunale">
+  <meta property="og:description" content="A personal assistant that answers from your own notes and runs on your own computer.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:url" content="https://educomunaledev.github.io/en/projects/atlas.html">
+  <meta property="og:image" content="https://educomunaledev.github.io/assets/img/capa-en.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Eduardo Comunale home page, with five colored folders">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://educomunaledev.github.io/en/projects/atlas.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://educomunaledev.github.io/projetos/atlas.html">
+  <link rel="alternate" hreflang="en" href="https://educomunaledev.github.io/en/projects/atlas.html">
+  <link rel="alternate" hreflang="x-default" href="https://educomunaledev.github.io/projetos/atlas.html">
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../assets/fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Skip to content</a>
+  <header class="cabeca">
+    <p class="nome"><a href="../index.html">Eduardo Comunale</a></p>
+    <p>Data analyst. I build websites, custom software and data solutions.</p>
+    <a class="idioma" href="../../projetos/atlas.html" lang="pt-BR" hreflang="pt-BR">Português</a>
+  </header>
+  <nav class="gaveta aberta" aria-label="Folders">
+    <a class="pasta p1 cor-atlas" href="../index.html#projetos" aria-current="true"><span class="aba">Projects</span></a>
+    <a class="pasta p2" href="../index.html#sobre"><span class="aba">About me</span></a>
+    <a class="pasta p3" href="../index.html#ferramentas"><span class="aba">Tools</span></a>
+    <a class="pasta p4" href="../index.html#servicos"><span class="aba">Services</span></a>
+    <a class="pasta p5" href="../index.html#contato"><span class="aba">Contact</span></a>
+  </nav>
+  <main id="conteudo">
+    <div class="pasta-aberta cor-atlas">
+    <section class="capa">
+      <div class="faixa">
+        <h1>Atlas</h1>
+        <p>A personal assistant that answers from your own notes and runs on your own computer.</p>
+        <span class="selo">In development</span>
+
+      </div>
+    </section>
+    <div class="faixa perguntas">
+      <section>
+        <h2>What problem does it solve?</h2>
+        <div>
+          <p>Cloud assistants are handy, but they ask you to send them personal information. Without it, their answers are generic.</p>
+          <p>Atlas starts from the opposite question: how can an assistant know your context without your notes leaving your computer?</p>
+        </div>
+      </section>
+      <section class="larga">
+        <h2>What does it look like?</h2>
+        <div>
+          <div class="galeria">
+            <figure class="tela"><img src="../../assets/img/atlas-conversa.webp" srcset="../../assets/img/atlas-conversa-800.webp 800w, ../../assets/img/atlas-conversa.webp 1600w" sizes="(max-width: 56rem) 92vw, 45vw" width="1600" height="941" alt="A conversation in Atlas about a meeting, followed by a new note" loading="lazy"><figcaption>The answer comes from the notes, and a new note is added in the same conversation. The app is in Portuguese.</figcaption></figure>
+            <figure class="tela"><img src="../../assets/img/atlas-inicio.webp" srcset="../../assets/img/atlas-inicio-800.webp 800w, ../../assets/img/atlas-inicio.webp 1600w" sizes="(max-width: 56rem) 92vw, 45vw" width="1600" height="941" alt="Atlas home screen, with a question field and shortcuts" loading="lazy"><figcaption>Home screen, with shortcuts to get started.</figcaption></figure>
+          </div>
+          <p class="legenda">App screens with made-up data. No real notes appear here.</p>
+        </div>
+      </section>
+      <section class="larga">
+        <h2>How does it work?</h2>
+        <div>
+          <ol class="fluxo">
+            <li><strong>Question</strong><span>By text or voice, in the app</span></li>
+            <li><strong>Note search</strong><span>Finds passages with a similar meaning</span></li>
+            <li><strong>Local model</strong><span>Reads the passages and writes the answer</span></li>
+            <li><strong>Answer</strong><span>As text or spoken, sentence by sentence</span></li>
+          </ol>
+          <p class="legenda">All four steps happen on the person's own computer.</p>
+        </div>
+      </section>
+      <section>
+        <h2>How does it protect your data?</h2>
+        <div>
+          <ul>
+            <li>Notes, history and audio never leave the computer.</li>
+            <li>Web search is off by default. When it is on, only the search text is sent.</li>
+            <li>Searches containing a CPF (Brazilian tax ID), an email address or a card number are blocked.</li>
+            <li>Saving, correcting and deleting only happen when the person asks. The model does not change notes on its own.</li>
+          </ul>
+        </div>
+      </section>
+      <section>
+        <h2>What was my role?</h2>
+        <div>
+          <p>I created and develop Atlas: the concept, the architecture, the privacy rules, the app and the tests.</p>
+        </div>
+      </section>
+      <section>
+        <h2>What was it made with?</h2>
+        <div>
+          <ul>
+            <li>Python and pywebview for the app</li>
+            <li>Ollama to run the language models on the computer</li>
+            <li>Similarity search over Markdown notes</li>
+            <li>SQLite for the history</li>
+            <li>faster-whisper and Piper to recognize and generate speech</li>
+          </ul>
+        </div>
+      </section>
+      <section>
+        <h2>What is still missing?</h2>
+        <div>
+          <p>Text chat, web search and voice already work in the development environment. The installable program still needs to be tested with voice.</p>
+          <p>As this is a personal project, this page only shows the concept, the architecture and screens with made-up data.</p>
+        </div>
+      </section>
+    </div>
+    </div>
+
+    <a class="proximo cor-bigode" href="bigode.html"><span>Next project</span><strong>Bigode</strong></a>
+    <section class="secao contato" id="contato" aria-labelledby="t-contato">
+      <div class="faixa">
+        <h2 id="t-contato">Let's talk</h2>
+        <p>A short message is enough: what you want to solve, who it is for and whether there is a deadline.</p>
+        <div class="acoes">
+          <a class="botao" href="https://www.linkedin.com/in/eduardo-comunale-3454b9199/">Message me on LinkedIn</a>
+          <a class="botao botao-claro" href="https://www.workana.com/freelancer/3c12505cf82c3c7f54719d3dfa0794f3">See my Workana profile</a>
+          <a class="botao botao-claro" href="https://github.com/educomunaledev">See my GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="rodape">
+    <div class="faixa">
+      <span>Designed and built by Eduardo Comunale, 2026</span>
+      <a href="../../assets/fonts/ONEST-OFL.txt">Onest font license</a>
+    </div>
+  </footer>
+</body>
+</html>

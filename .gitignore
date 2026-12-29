@@ -1,0 +1,8 @@
+# nunca publicar documentos pessoais ou autorizações
+*autorizacao*
+*autorização*
+.env*
+*.zip
+.claude/
+Thumbs.db
+propostas/

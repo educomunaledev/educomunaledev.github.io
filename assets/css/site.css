@@ -1,0 +1,180 @@
+/* Portfólio de Eduardo Comunale: estilos comuns a todas as páginas. */
+@font-face {
+  font-family: Onest;
+  src: url("../fonts/onest.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --tinta: #4a0b34;
+  --suave: #6d4259;
+  --fundo: #ffffff;
+  --parede: #fff0f5;
+  --linha: #ecccd9;
+  --forte: #a3195b;
+  --rosa: #ffc4d9;
+  --track: #6446c8;
+  --bigode: #1c7550;
+  --paam: #0b6480;
+  --atlas: #1f3270;
+  --rebobina: #c8322b;
+  --largura: 70rem;
+  --lado: clamp(1.25rem, 4vw, 4rem);
+  --margem: clamp(1.25rem, 5vw, 3rem);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 6rem; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--rosa);
+  color: var(--tinta);
+  font: 400 1.0625rem/1.6 Onest, system-ui, sans-serif;
+}
+img { display: block; max-width: 100%; height: auto; }
+a { color: var(--forte); text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--forte); outline-offset: 3px; border-radius: 2px; }
+h1, h2, h3 { line-height: 1.1; letter-spacing: -.025em; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2.4rem, 6vw, 4.5rem); font-weight: 800; letter-spacing: -.045em; line-height: 1; }
+h2 { font-size: clamp(1.75rem, 3.4vw, 2.5rem); font-weight: 750; }
+h3 { font-size: 1.25rem; font-weight: 700; }
+p { margin: 0; max-width: 65ch; text-wrap: pretty; }
+
+.pular { position: absolute; left: -999px; top: 0; z-index: 10; padding: .75rem 1rem; background: var(--tinta); color: #fff; }
+.pular:focus { left: 0; }
+.faixa { max-width: calc(var(--largura) + 2 * var(--margem)); margin-inline: auto; padding-inline: var(--margem); }
+.secao { padding-block: clamp(3.5rem, 8vw, 6.5rem); }
+.secao-clara { background: var(--parede); }
+.intro { margin-top: 1rem; color: var(--suave); font-size: 1.125rem; }
+
+/* Topo: nome, frase e idioma; embaixo, as abas das pastas */
+.cabeca { position: relative; z-index: 5; display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem 1.5rem; height: 4.5rem; padding: 1.4rem var(--lado) 0; }
+.nome { font-size: clamp(1.7rem, 2.6vw, 2.4rem); font-weight: 900; letter-spacing: -.05em; line-height: 1.1; }
+.nome a { color: inherit; text-decoration: none; }
+.cabeca p:not(.nome) { font-size: 1.1rem; }
+.p1 { --cor: #6446c8; --letra: #fff; --x: 4%; --i: 0; }
+.p2 { --cor: #ffcb3d; --letra: #4a0b34; --x: 45%; --i: 1; }
+.p3 { --cor: #1c7550; --letra: #fff; --x: 11%; --i: 2; }
+.p4 { --cor: #c8322b; --letra: #fff; --x: 54%; --i: 3; }
+.p5 { --cor: #4a0b34; --letra: #ffc4d9; --x: 28%; --i: 4; }
+
+.idioma { margin-left: auto; padding: .35rem .8rem; border: 2px solid; border-radius: 6px; color: var(--tinta); font-weight: 650; text-decoration: none; }
+.idioma:hover { text-decoration: underline; }
+
+/* pasta aberta: as abas viram o menu */
+.aberta { position: sticky; z-index: 10; top: 0; display: flex; align-items: flex-end; gap: .35rem; height: 4.2rem; padding: 0 var(--lado); overflow-x: auto; overflow-y: hidden; background: var(--rosa); scrollbar-width: none; }
+.aberta .pasta { position: static; flex: none; color: var(--letra); text-decoration: none; }
+.aberta .aba { display: grid; place-items: center; height: 2.9rem; padding: 0 1.2rem; background: var(--cor); white-space: nowrap; border-radius: .8rem .8rem 0 0; font-size: 1.05rem; font-weight: 700; letter-spacing: -.02em; transition: height .2s; }
+.aberta .corpo, .aberta .papel, .aberta .adesivo { display: none; }
+.aberta .pasta:hover .aba { height: 3.2rem; }
+.aberta [aria-current] .aba { height: 3.6rem; font-size: 1.35rem; font-weight: 850; }
+
+
+/* Botões */
+.acoes { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
+.botao {
+  display: inline-flex; align-items: center; min-height: 3rem; padding: .6rem 1.4rem;
+  border: 2px solid var(--tinta); border-radius: 6px;
+  background: var(--tinta); color: #fff; font-weight: 650; text-decoration: none;
+}
+.botao:hover { background: var(--forte); border-color: var(--forte); }
+.botao-claro { background: transparent; color: var(--tinta); }
+.botao-claro:hover { background: var(--tinta); border-color: var(--tinta); color: #fff; }
+
+/* Serviços */
+.servicos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; margin: 2.5rem 0 0; }
+.servicos h3 { padding-top: 1rem; border-top: 4px solid var(--rosa); }
+.servicos p { margin-top: .6rem; color: var(--suave); }
+
+.tela { margin: 0; }
+.tela img { width: 100%; border: 1px solid var(--linha); border-radius: 8px; background: #fff; }
+.tela figcaption { margin-top: .6rem; font-size: .9rem; color: var(--suave); }
+
+/* Lista de projetos e demonstrações */
+.lista { margin: 2.5rem 0 0; padding: 0; list-style: none; }
+.lista li { display: grid; grid-template-columns: 16rem 1fr auto; gap: .5rem 2rem; align-items: start; padding-block: 1.75rem; border-top: 2px solid var(--tinta); }
+.lista h3 { font-size: 1.5rem; }
+.lista a { font-weight: 650; }
+.cor-track { --cor: var(--track); }
+.cor-paam { --cor: var(--paam); }
+.cor-bigode { --cor: var(--bigode); }
+.cor-atlas { --cor: var(--atlas); }
+.cor-servicos { --cor: #c8322b; }
+.cor-rebobina { --cor: var(--rebobina); }
+.selo { display: inline-block; margin-top: .6rem; padding: .15rem .6rem; border: 1.5px solid currentColor; border-radius: 4px; font-size: .875rem; font-weight: 600; line-height: 1.5; }
+.selo-ficticio { background: var(--rosa); border-color: var(--rosa); color: var(--tinta); }
+.menor { font-size: .95rem; color: var(--suave); }
+
+/* Etapas */
+.etapas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; margin: 2.5rem 0 0; padding: 0; list-style: none; counter-reset: etapa; }
+.etapas li { counter-increment: etapa; }
+.etapas li::before { content: counter(etapa); display: grid; place-items: center; width: 2.5rem; height: 2.5rem; margin-bottom: 1rem; border-radius: 50%; background: var(--rosa); font-weight: 750; }
+.etapas p { margin-top: .4rem; color: var(--suave); }
+
+/* Contato e rodapé */
+.contato { background: var(--rosa); }
+.contato p { margin-top: 1rem; font-size: 1.125rem; }
+.rodape { padding-block: 2rem; font-size: .95rem; }
+.rodape .faixa { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; }
+
+/* Página de projeto: a pasta colorida com a folha branca dentro */
+.pasta-aberta { padding: 0 clamp(.6rem, 2vw, 2rem) clamp(.6rem, 2vw, 2rem); background: var(--cor); }
+.pasta-aberta .faixa { max-width: none; }
+.capa .faixa { padding-inline: clamp(.65rem, 2vw, 2rem); }
+.capa { background: var(--cor); color: #fff; padding-block: clamp(1.5rem, 4vw, 3.5rem); }
+.capa h1 { margin-left: -.05em; font-size: clamp(4rem, 19.500vw, 17rem); font-weight: 900; letter-spacing: -.06em; line-height: .84; }
+.capa p { margin-top: 1.25rem; font-size: 1.2rem; max-width: 52ch; }
+.capa .selo { margin-top: 1.5rem; font-size: .95rem; }
+.capa .botao { background: #fff; border-color: #fff; color: var(--tinta); }
+.capa .botao:hover { background: var(--rosa); border-color: var(--rosa); }
+.capa .botao-claro { background: transparent; color: #fff; }
+.capa .botao-claro:hover { color: var(--tinta); }
+.capa :focus-visible { outline-color: #fff; }
+.perguntas { padding: clamp(1.5rem, 5vw, 5rem); border-radius: .5rem; background: #fff; }
+.perguntas > section { display: grid; grid-template-columns: 17rem minmax(0, 1fr); gap: 1rem 3rem; }
+.perguntas > section + section { margin-top: clamp(2.5rem, 5vw, 4rem); }
+.perguntas h2 { font-size: 1.5rem; }
+.perguntas p + p, .perguntas p + ul, .perguntas ul + p { margin-top: 1rem; }
+.perguntas ul { margin: 0; padding-left: 1.2rem; max-width: 65ch; }
+.perguntas li + li { margin-top: .5rem; }
+.perguntas li::marker { color: var(--cor); }
+.perguntas > .larga { display: block; }
+.larga h2 { margin-bottom: 1.5rem; }
+.galeria { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+.galeria .grande { grid-column: 1 / -1; }
+
+.proximo { display: block; padding: clamp(2rem, 5vw, 4rem) var(--margem) 0; background: var(--cor); color: #fff; text-align: center; text-decoration: none; overflow: hidden; }
+.proximo span { font-size: 1.2rem; font-weight: 650; }
+.proximo strong { display: block; padding-bottom: .12em; font-size: clamp(4rem, 19.5vw, 17rem); font-weight: 900; letter-spacing: -.06em; line-height: 1; transition: transform .3s; }
+.proximo:hover strong { transform: translateY(-.06em); }
+.proximo:focus-visible { outline-color: #fff; outline-offset: -8px; }
+
+/* Diagramas */
+.fluxo { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 2rem; margin: 0 !important; padding: 0 !important; max-width: none !important; list-style: none; }
+.fluxo li { position: relative; margin: 0 !important; padding: 1rem; background: var(--parede); border-top: 6px solid var(--cor); }
+.fluxo li + li::before { content: ""; position: absolute; right: calc(100% + .65rem); top: 50%; width: .7rem; height: .7rem; border: solid var(--tinta); border-width: 3px 3px 0 0; transform: translateY(-50%) rotate(45deg); }
+.fluxo strong { display: block; line-height: 1.25; }
+.fluxo span { display: block; margin-top: .4rem; font-size: .95rem; line-height: 1.45; color: var(--suave); }
+.legenda { margin-top: .75rem; font-size: .9rem; color: var(--suave); }
+.oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (max-width: 56rem) {
+  .cabeca { display: block; height: 6.2rem; padding-top: 1rem; }
+  .cabeca p:not(.nome) { font-size: 1rem; line-height: 1.45; }
+  .idioma { position: absolute; top: .8rem; right: var(--lado); padding: .2rem .6rem; font-size: .95rem; }
+  .aberta { height: 3.8rem; }
+  .servicos, .perguntas > section, .galeria { grid-template-columns: 1fr; }
+  .etapas { grid-template-columns: 1fr 1fr; }
+  .lista li { grid-template-columns: 1fr; }
+  .fluxo { grid-auto-flow: row; }
+  .fluxo li + li::before { right: auto; left: 1.5rem; top: -1.6rem; transform: rotate(135deg); }
+}
+@media (max-width: 30rem) {
+  .nome { font-size: 1.4rem; }
+  .idioma { top: .7rem; font-size: .875rem; }
+  .etapas { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }

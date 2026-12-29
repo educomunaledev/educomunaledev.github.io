@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PAAM, projeto de Eduardo Comunale</title>
+  <meta name="description" content="Portal que transforma medições de um relógio com sensor de movimento em gráficos de atividade física de gestantes.">
+  <meta name="author" content="Eduardo Comunale">
+  <meta name="theme-color" content="#ffc4d9">
+  <meta property="og:title" content="PAAM, projeto de Eduardo Comunale">
+  <meta property="og:description" content="Portal que transforma medições de um relógio com sensor de movimento em gráficos de atividade física de gestantes.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:url" content="https://educomunaledev.github.io/projetos/paam.html">
+  <meta property="og:image" content="https://educomunaledev.github.io/assets/img/capa-pt.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Página inicial de Eduardo Comunale, com cinco pastas coloridas">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://educomunaledev.github.io/projetos/paam.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://educomunaledev.github.io/projetos/paam.html">
+  <link rel="alternate" hreflang="en" href="https://educomunaledev.github.io/en/projects/paam.html">
+  <link rel="alternate" hreflang="x-default" href="https://educomunaledev.github.io/projetos/paam.html">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="cabeca">
+    <p class="nome"><a href="../index.html">Eduardo Comunale</a></p>
+    <p>Analista de dados. Crio sites, sistemas e soluções de dados.</p>
+    <a class="idioma" href="../en/projects/paam.html" lang="en" hreflang="en">English</a>
+  </header>
+  <nav class="gaveta aberta" aria-label="Pastas">
+    <a class="pasta p1 cor-paam" href="../index.html#projetos" aria-current="true"><span class="aba">Projetos</span></a>
+    <a class="pasta p2" href="../index.html#sobre"><span class="aba">Quem sou</span></a>
+    <a class="pasta p3" href="../index.html#ferramentas"><span class="aba">Ferramentas</span></a>
+    <a class="pasta p4" href="../index.html#servicos"><span class="aba">Serviços</span></a>
+    <a class="pasta p5" href="../index.html#contato"><span class="aba">Contato</span></a>
+  </nav>
+  <main id="conteudo">
+    <div class="pasta-aberta cor-paam">
+    <section class="capa">
+      <div class="faixa">
+        <h1>PAAM</h1>
+        <p>Portal que transforma medições de um relógio com sensor de movimento em gráficos de atividade física de gestantes.</p>
+        <span class="selo">Meu trabalho de conclusão de curso (TCC) na USP, de 2024 a 2025, aprovado com nota máxima</span>
+
+      </div>
+    </section>
+    <div class="faixa perguntas">
+      <section>
+        <h2>Que problema resolve?</h2>
+        <div>
+          <p>Um relógio com sensor registra o movimento de uma pessoa a cada minuto. Em poucos dias, isso vira um arquivo com milhares de linhas que ninguém consegue ler a olho nu.</p>
+          <p>A pesquisa precisava transformar esses arquivos em algo comparável com as recomendações de atividade física da Organização Mundial da Saúde (OMS).</p>
+        </div>
+      </section>
+      <section class="larga">
+        <h2>Como funciona?</h2>
+        <div>
+          <ol class="fluxo">
+            <li><strong>Envio</strong><span>A pessoa escolhe o arquivo do sensor no portal</span></li>
+            <li><strong>Conferência</strong><span>O programa descarta dias com menos de 20 horas de registro</span></li>
+            <li><strong>Análise</strong><span>Ele separa os cinco dias mais ativos</span></li>
+            <li><strong>Gráfico</strong><span>O resultado aparece na tela e pode ser baixado</span></li>
+          </ol>
+        </div>
+      </section>
+      <section class="larga">
+        <h2>Como ficou?</h2>
+        <div>
+          <div class="galeria">
+            <figure class="tela"><img src="../assets/img/paam-tela.webp" srcset="../assets/img/paam-tela-800.webp 800w, ../assets/img/paam-tela.webp 1600w" sizes="(max-width: 56rem) 92vw, 34rem" width="1600" height="941" alt="Portal com o campo para enviar o arquivo e o início do gráfico gerado" loading="lazy"><figcaption>Envio do arquivo e resultado na mesma tela.</figcaption></figure>
+            <figure class="tela"><img src="../assets/img/paam-grafico.webp" srcset="../assets/img/paam-grafico-800.webp 800w, ../assets/img/paam-grafico.webp 1600w" sizes="(max-width: 56rem) 92vw, 34rem" width="1600" height="941" alt="Gráficos de movimento ao longo do dia, um por dia da semana, com botão para baixar" loading="lazy"><figcaption>Um gráfico por dia, do início da manhã à noite.</figcaption></figure>
+          </div>
+          <p class="legenda">Medições inventadas para esta página. Nenhum dado de participante aparece aqui.</p>
+        </div>
+      </section>
+      <section>
+        <h2>O que a análise calcula?</h2>
+        <div>
+          <ul>
+            <li>Classifica cada minuto como parado, leve, moderado ou intenso.</li>
+            <li>Conta a atividade moderada ou intensa só em blocos de 10 minutos ou mais.</li>
+            <li>Compara o total com as metas da OMS, proporcionais aos dias medidos.</li>
+            <li>Repete a conta com três critérios da literatura, para mostrar como a escolha muda o resultado.</li>
+          </ul>
+          <p>O portal gera o gráfico. Esses cálculos rodam em programas separados, usados na pesquisa.</p>
+        </div>
+      </section>
+      <section>
+        <h2>Qual foi o meu papel?</h2>
+        <div>
+          <p>Desenvolvi os programas de análise e o portal, e escrevi o trabalho.</p>
+          <p>O relógio e a coleta dos dados vieram de uma pesquisa de mestrado anterior, do meu coorientador, que também foi parceiro técnico no projeto.</p>
+        </div>
+      </section>
+      <section>
+        <h2>Com o que foi feito?</h2>
+        <div>
+          <ul>
+            <li>Python e Pandas para tratar e analisar os dados</li>
+            <li>Matplotlib para os gráficos</li>
+            <li>FastAPI no servidor</li>
+            <li>HTML, CSS e JavaScript nas telas</li>
+            <li>Docker e GitLab para publicar</li>
+          </ul>
+        </div>
+      </section>
+      <section>
+        <h2>Quais são os limites?</h2>
+        <div>
+          <p>É um trabalho acadêmico, não um produto médico. Os critérios de intensidade foram criados para outros aparelhos e ainda precisam ser validados para o relógio usado.</p>
+        </div>
+      </section>
+    </div>
+    </div>
+
+    <a class="proximo cor-rebobina" href="rebobina.html"><span>Próximo projeto</span><strong>Rebobina</strong></a>
+    <section class="secao contato" id="contato" aria-labelledby="t-contato">
+      <div class="faixa">
+        <h2 id="t-contato">Vamos conversar?</h2>
+        <p>Uma mensagem curta já basta: o que você quer resolver, para quem é e se existe um prazo.</p>
+        <div class="acoes">
+          <a class="botao" href="https://www.linkedin.com/in/eduardo-comunale-3454b9199/">Falar comigo no LinkedIn</a>
+          <a class="botao botao-claro" href="https://www.workana.com/freelancer/3c12505cf82c3c7f54719d3dfa0794f3">Ver perfil na Workana</a>
+          <a class="botao botao-claro" href="https://github.com/educomunaledev">Ver meu GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="rodape">
+    <div class="faixa">
+      <span>Criado e desenvolvido por Eduardo Comunale, 2026</span>
+      <a href="../assets/fonts/ONEST-OFL.txt">Licença da fonte Onest</a>
+    </div>
+  </footer>
+</body>
+</html>
