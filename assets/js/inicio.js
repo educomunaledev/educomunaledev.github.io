@@ -2,6 +2,7 @@
 (() => {
   const gaveta = document.querySelector(".gaveta"), pastas = [...document.querySelectorAll(".pasta")];
   const partes = [...document.querySelectorAll("main > section")], titulo = document.title;
+  const dica = document.documentElement.lang === "en" ? "Close folder" : "Fechar pasta";
   const calmo = matchMedia("(prefers-reduced-motion: reduce)");
   let espera = 0;
 
@@ -9,7 +10,7 @@
     clearTimeout(espera);
     const alvo = document.getElementById(location.hash.slice(1)), k = partes.findIndex((s) => alvo && s.contains(alvo));
     gaveta.className = k < 0 ? "gaveta fechada" : "gaveta aberta";
-    pastas.forEach((p, i) => { p.classList.remove("frente-de", "escolhida", "atras"); i === k ? p.setAttribute("aria-current", "page") : p.removeAttribute("aria-current"); });
+    pastas.forEach((p, i) => { p.classList.remove("frente-de", "escolhida", "atras"); i === k ? p.setAttribute("aria-current", "page") : p.removeAttribute("aria-current"); p.title = i === k ? dica : ""; });
     partes.forEach((s, i) => s.classList.toggle("mostra", i === k));
     scrollTo({ top: 0, behavior: "instant" });
     if (k < 0) { document.title = titulo; return; }
@@ -22,18 +23,28 @@
       alvo.scrollIntoView({ behavior: "instant" });
     }
   }
+  function fechar() {
+    if (!location.hash) return;
+    history.pushState(null, "", location.pathname);
+    mostrar();
+  }
   pastas.forEach((p, k) => p.addEventListener("click", (e) => {
-    if (e.ctrlKey || e.metaKey || e.shiftKey || !gaveta.classList.contains("fechada") || calmo.matches) return;
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+    // tocar de novo na pasta aberta fecha e volta para a gaveta
+    if (p.hasAttribute("aria-current")) { e.preventDefault(); fechar(); return; }
+    if (!gaveta.classList.contains("fechada") || calmo.matches) return;
     e.preventDefault();
     gaveta.classList.add("saindo");
     pastas.forEach((x, i) => x.classList.add(i === k ? "escolhida" : i > k ? "frente-de" : "atras"));
     clearTimeout(espera);
     espera = setTimeout(() => { location.hash = p.hash; }, 380);
   }));
+  // o título grande da pasta também fecha
+  partes.forEach((s) => s.querySelector(".capa-pasta h2").addEventListener("click", fechar));
   addEventListener("hashchange", () => mostrar(true));
   document.querySelectorAll('a[href="#"]').forEach((a) => a.addEventListener("click", (e) => {
     e.preventDefault();
-    if (location.hash) { history.pushState(null, "", location.pathname); mostrar(); }
+    fechar();
   }));
   addEventListener("popstate", () => { if (!location.hash) mostrar(); });
 

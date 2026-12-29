@@ -41,6 +41,9 @@ main > section { padding: 0 clamp(.6rem, 2vw, 2rem) clamp(.6rem, 2vw, 2rem); bac
 .js main > section.mostra { display: block; }
 .capa-pasta { padding: clamp(1.5rem, 4vw, 3.5rem) clamp(.65rem, 2vw, 2rem) clamp(1.5rem, 3vw, 2.5rem); color: var(--letra); }
 .capa-pasta h2 { font-size: clamp(3.4rem, 13vw, 12rem); font-weight: 900; letter-spacing: -.065em; line-height: .88; padding-bottom: .1em; outline: none; }
+.js .capa-pasta h2 { width: fit-content; cursor: pointer; }
+/* seta na pasta aberta: tocar de novo fecha */
+.js .aberta .pasta[aria-current] .aba::after { content: ""; flex: none; width: .5em; height: .5em; border: solid; border-width: 3px 0 0 3px; transform: translateY(.15em) rotate(45deg); }
 .capa-pasta p { max-width: 34rem; margin-top: 1.25rem; font-size: 1.2rem; }
 .folha { padding: clamp(1.5rem, 5vw, 5rem); border-radius: .5rem; background: #fff; color: var(--tinta); }
 .js .mostra .folha { animation: puxar .6s cubic-bezier(.2, .9, .3, 1); }
