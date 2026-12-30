@@ -115,6 +115,45 @@ main > section { padding: 0 clamp(.6rem, 2vw, 2rem) clamp(.6rem, 2vw, 2rem); bac
 .grupos li { color: var(--cor); transition: color .25s; }
 .grupos .apagada { color: #e3bccb; }
 
+/* troca fluida entre a gaveta e a pasta aberta (inicio.js dá os nomes) */
+.fluida .fechada .pasta, .fluida .mostra .folha { animation: none !important; }
+.trocando .mostra { max-height: var(--visto); overflow: hidden; }
+::view-transition-group(*) { animation-duration: .52s; animation-timing-function: cubic-bezier(.3, .75, .1, 1); }
+::view-transition-old(*), ::view-transition-new(*) { animation-duration: .3s; }
+::view-transition-group(frente-1), ::view-transition-group(atras-1) { z-index: 10; } ::view-transition-group(aba-1) { z-index: 12; }
+::view-transition-group(frente-2), ::view-transition-group(atras-2) { z-index: 20; } ::view-transition-group(aba-2) { z-index: 22; }
+::view-transition-group(frente-3), ::view-transition-group(atras-3) { z-index: 30; } ::view-transition-group(aba-3) { z-index: 32; }
+::view-transition-group(frente-4), ::view-transition-group(atras-4) { z-index: 40; } ::view-transition-group(aba-4) { z-index: 42; }
+::view-transition-group(frente-5), ::view-transition-group(atras-5) { z-index: 50; } ::view-transition-group(aba-5) { z-index: 52; }
+::view-transition-group(corpo) { z-index: var(--z, 1); }
+::view-transition-group(adesivo-1), ::view-transition-group(adesivo-2), ::view-transition-group(adesivo-3), ::view-transition-group(adesivo-4), ::view-transition-group(adesivo-5) { z-index: 90; }
+::view-transition-group(cabeca) { z-index: 95; }
+::view-transition-old(aba-1), ::view-transition-old(aba-2), ::view-transition-old(aba-3), ::view-transition-old(aba-4), ::view-transition-old(aba-5), ::view-transition-new(aba-1), ::view-transition-new(aba-2), ::view-transition-new(aba-3), ::view-transition-new(aba-4), ::view-transition-new(aba-5) { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: normal; }
+/* a aba nova aparece rápido por cima, antes de a antiga sair: sem transparência nem letra sobrando */
+::view-transition-new(aba-1), ::view-transition-new(aba-2), ::view-transition-new(aba-3), ::view-transition-new(aba-4), ::view-transition-new(aba-5) { animation: aparecer .11s both; }
+::view-transition-old(aba-1), ::view-transition-old(aba-2), ::view-transition-old(aba-3), ::view-transition-old(aba-4), ::view-transition-old(aba-5) { animation: apagar .07s .06s both; }
+/* a cor da pasta fica inteira por baixo e o conteúdo aparece por cima, subindo junto */
+::view-transition-image-pair(corpo) { isolation: auto; }
+::view-transition-old(corpo), ::view-transition-new(corpo) { mix-blend-mode: normal; }
+.abrindo::view-transition-old(corpo) { height: 100%; animation: none; }
+.abrindo::view-transition-new(corpo) { animation: aparecer .3s .06s both; }
+html:not(.abrindo)::view-transition-new(corpo) { height: 100%; animation: none; }
+html:not(.abrindo)::view-transition-old(corpo) { z-index: 1; animation: apagar .22s both; }
+/* sem par do outro lado: de uma pasta para outra, ou fechando no meio da página */
+.abrindo::view-transition-new(corpo):only-child { animation: entrar .45s cubic-bezier(.3, .75, .1, 1) both; }
+html:not(.abrindo)::view-transition-new(corpo):only-child { animation: chegar .5s cubic-bezier(.3, .75, .1, 1) both; }
+@keyframes entrar { from { opacity: 0; transform: translateY(14svh); } }
+@keyframes aparecer { from { opacity: 0; } }
+@keyframes apagar { to { opacity: 0; } }
+::view-transition-old(frente-1), ::view-transition-old(frente-2), ::view-transition-old(frente-3), ::view-transition-old(frente-4), ::view-transition-old(frente-5) { animation: descer .42s cubic-bezier(.5, 0, .9, .6) both; }
+::view-transition-new(frente-1), ::view-transition-new(frente-2), ::view-transition-new(frente-3), ::view-transition-new(frente-4), ::view-transition-new(frente-5) { animation: chegar .5s cubic-bezier(.3, .75, .1, 1) both; }
+::view-transition-old(adesivo-1), ::view-transition-old(adesivo-2), ::view-transition-old(adesivo-3), ::view-transition-old(adesivo-4), ::view-transition-old(adesivo-5) { animation: sumir .18s both; }
+::view-transition-new(adesivo-1), ::view-transition-new(adesivo-2), ::view-transition-new(adesivo-3), ::view-transition-new(adesivo-4), ::view-transition-new(adesivo-5) { animation: surgir .3s .3s both; }
+@keyframes chegar { from { transform: translateY(80svh); } }
+@keyframes descer { to { transform: translateY(100svh); } }
+@keyframes sumir { to { opacity: 0; scale: .6; } }
+@keyframes surgir { from { opacity: 0; scale: .6; } }
+
 @media (max-width: 56rem) {
   .retrato { max-width: 16rem; aspect-ratio: 1; }
   .sobre-grade, .grupos, .trajeto li { grid-template-columns: minmax(0, 1fr); }
